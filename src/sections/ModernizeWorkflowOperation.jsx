@@ -86,7 +86,7 @@ const ModernizeWorkflowOperation = () => {
         >
           Modernize workflow <br /> operations
         </motion.h2>
-        <div className="relative w-full h-full mx-auto max-w-[400] left-[16%]">
+        <div className="relative w-full h-full mx-auto max-w-400 left-[16%]">
           {/* ----- render steps ----- */}
           {stepData.map((step, idx) => {
             const { label, posClass, icon } = step;
