@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+@import "tailwindcss";
+@tailwindcss base;
+@tailwindcss components;
+@tailwindcss utilities;
+
+@theme {
+  --bg-color: #000;
+  --primary-color: #c1f17e;
+  --secondary-color: #d9ed92;
+  --text-color: #acacac;
+  --bg-footer: #111111;
+  --policies-text: #797979;
+  /* --font-sans: "Antonio", sans-serif; */
+  --breakpoint-xs: 30rem; /* -----  480px ----- */
+  --breakpoint-xxs: 21.25rem; /* ----- 340px ----- */
+}
+.container {
+  max-width: 1400px !important;
+  width: 100% !important;
+  padding-left: 1.4rem !important;
+  padding-right: 1.4rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #000;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  scroll-behavior: smooth;
+}
+
+body:-webkit-scrollbar {
+  display: none;
+}
+
+@layer utilities {
+  .form-control {
+    @apply w-full h-12 border-2 border-(--secondary-color)/20 rounded-lg px-4 py-3 outline-2 focus:outline-(--primary-color);
+  }
+}
+
+/* @media screen and (max-width: 480px) { */
+  .digital-features-bg {
+    height: clamp(150px, 225px,300px);
+  }
+/* } */
+
+
+/* .icon_Images:nth-child(1) {
+  top: 10%;
+  left: 20%;
+} */
+
+@media (width <=  992px) {
+  /* .icon-label{
+  display: none; */
+/* } */
+} 
+
+/* Up to 767px */
+/* @media (width < 768px) {
+ .icon_Images:nth-child(1){
+  position: relative !important;
+ }
+} */
+
+/* 767px to 992px */
+@media (768px <= width <= 992px) {
+  /* styles */
+}
+
+/* 1020px to 1100px */
+/* @media (1020px <= width <= 1100px) {
+  .icon_Images:nth-child(1) {
+    left: 8.5%;
+    background: red;
+  }
+} */
