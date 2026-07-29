@@ -1,49 +1,85 @@
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 import SliderComponent from "react-slick";
-import { useState, useEffect } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AnimatedHeading from "../components/AnimatedHeading";
+
+// Register GSAP ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
 
 const Slider = SliderComponent.default || SliderComponent;
 
-// ----- custom navigation arrows
-const PrevArrow = ({ onClick }) => {
-  return (
-    <button
-      className="absolute -top-10 right-14 z-20 -translate-y-1/2 w-12 h-12 rounded-full hover:shadow-lg hover:bg-(--primary-color) transition duration-300 flex items-center justify-center cursor-pointer border border-(--gray-color)"
-      onClick={onClick}
-    >
-      <FaArrowLeft />
-    </button>
-  );
-};
+// Custom navigation arrows
+const PrevArrow = ({ onClick }) => (
+  <button
+    className="absolute -top-10 right-14 z-20 -translate-y-1/2 w-12 h-12 rounded-full hover:shadow-lg hover:bg-(--primary-color) transition duration-300 flex items-center justify-center cursor-pointer border border-(--gray-color)"
+    onClick={onClick}
+  >
+    <FaArrowLeft />
+  </button>
+);
 
-const NextArrow = ({ onClick }) => {
-  return (
-    <button
-      className="absolute -top-10 right-0 z-20 -translate-y-1/2 w-12 h-12 rounded-full hover:shadow-lg hover:bg-(--primary-color) transition duration-300 flex items-center justify-center cursor-pointer border border-(--gray-color)"
-      onClick={onClick}
-    >
-      <FaArrowRight />
-    </button>
-  );
-};
+const NextArrow = ({ onClick }) => (
+  <button
+    className="absolute -top-10 right-0 z-20 -translate-y-1/2 w-12 h-12 rounded-full hover:shadow-lg hover:bg-(--primary-color) transition duration-300 flex items-center justify-center cursor-pointer border border-(--gray-color)"
+    onClick={onClick}
+  >
+    <FaArrowRight />
+  </button>
+);
 
 const DigitalArchitects = ({ data }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isTab, setIsTab] = useState(false);
 
+  // Refs for GSAP scoping and targeting
+  const gridContainerRef = useRef(null);
+  const cardsRef = useRef([]);
+
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
       setIsMobile(width < 768);
-      setIsTab(width >= 768 && width < 1024);
+      setIsTab(width >= 768 && width < 1280);
     };
 
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  // ----- GSAP ScrollTrigger Stagger Animation -----
+  useEffect(() => {
+    // GSAP context ensures clean removal on unmount/re-render
+    const ctx = gsap.context(() => {
+      // Only run GSAP grid animation on desktop screens (lg breakpoint >= 1024px)
+      if (window.innerWidth >= 1280 && cardsRef.current.length > 0) {
+        gsap.fromTo(
+          cardsRef.current,
+          {
+            y: 80,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "power3.out",
+            stagger: 0.16, // Stagger cards timing sequence
+            scrollTrigger: {
+              trigger: gridContainerRef.current,
+              start: "top 50%",
+              // markers: "false",
+              toggleActions: "play none none none",
+            },
+          },
+        );
+      }
+    }, gridContainerRef);
+
+    return () => ctx.revert(); // Cleanup triggers and inline styles
+  }, [data]);
 
   const settings = {
     dots: false,
@@ -57,7 +93,7 @@ const DigitalArchitects = ({ data }) => {
     nextArrow: <NextArrow />,
     responsive: [
       {
-        breakpoint: 768,
+        breakpoint: 1280,
         settings: {
           slidesToShow: 2,
         },
@@ -71,29 +107,6 @@ const DigitalArchitects = ({ data }) => {
     ],
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2, // ----- times the cards to pop up one after another
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-    },
-    hover: {
-      y: -8,
-      transition: { duration: 0.3, ease: "easeOut" },
-    },
-  };
-
   const headingTwo = [
     { text: "Digital architects creating " },
     { br: true, className: "md:block hidden" },
@@ -101,24 +114,20 @@ const DigitalArchitects = ({ data }) => {
   ];
 
   return (
-    <section className="py-12 container mx-auto relative">
+    <section className="py-12 max-w-360 mx-auto relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 overflow-hidden">
       <div className="text-center mb-12">
-        {/* <h2 className="text-3xl sm:text-5xl font-medium mb-2.5">
-          Digital architects creating <br className="sm:block hidden" /> smart
-          systems
-        </h2> */}
         <AnimatedHeading
           textChunks={headingTwo}
           className="font-medium mb-2.5"
         />
-        <p className="text-[#666] text-lg">
+        <p className="text-base sm:text-lg">
           Smart teams deliver advanced digital systems for{" "}
           <br className="sm:block hidden" /> future-ready business growth
           strategies.
         </p>
       </div>
 
-      <div className="absolute">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none">
         <img
           src="./images/digital-architects-ellipse-bg.png"
           alt="digital-architects-ellipse-bg"
@@ -126,8 +135,8 @@ const DigitalArchitects = ({ data }) => {
         />
       </div>
 
-      {/* ----- slider view for mobile tablet ----- */}
-      <div className="lg:hidden block relative z-10 pt-10">
+      {/* ----- Slider view for Mobile and Tablet (< 1024px) ----- */}
+      <div className="xl:hidden block relative z-10 pt-10">
         <Slider
           key={isMobile ? "mobile" : isTab ? "tablet" : "desktop"}
           {...settings}
@@ -136,35 +145,36 @@ const DigitalArchitects = ({ data }) => {
           {data?.map((items, idx) => (
             <div key={idx} className="px-2 pb-4">
               <div className="p-4 rounded-lg bg-white/10 hover:bg-white/15 transition-colors duration-300">
-                <h5 className="text-base font-medium mb-3">{items?.label}</h5>
-                <p className="text-(--text-color)">{items?.desc}</p>
+                <h5 className="text-lg sm:text-xl font-semibold mb-3">
+                  {items?.label}
+                </h5>
+                <p className="text-base sm:text-lg">{items?.desc}</p>
               </div>
             </div>
           ))}
         </Slider>
       </div>
 
-      <motion.div
-        className="lg:grid grid-cols-6 gap-10 relative z-10 hidden"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+      {/* ----- Grid view for Desktop (>= 1024px) with GSAP Stagger ----- */}
+      <div
+        ref={gridContainerRef}
+        className="xl:grid grid-cols-6 gap-10 relative z-10 hidden"
       >
         {data?.map((items, idx) => (
-          <motion.div
-            className={`${idx % 2 === 0 ? "mt-24" : ""}`}
+          <div
             key={idx}
-            variants={cardVariants}
-            whileHover="hover" // ----- tells framer motion to use the hover variant
+            ref={(el) => (cardsRef.current[idx] = el)}
+            className={`group ${idx % 2 === 0 ? "mt-24" : ""}`}
           >
-            <div className="p-4 rounded-lg bg-white/10 backdrop-blur-2xl hover:bg-white/15 transition-colors duration-300">
-              <h5 className="text-base font-medium mb-3">{items.label}</h5>
-              <p className="text-(--text-color)">{items.desc}</p>
+            <div className="p-4 rounded-lg bg-white/10 backdrop-blur-2xl hover:bg-white/15 transition-all duration-300 transform group-hover:-translate-y-2">
+              <h5 className="text-lg sm:text-xl font-semibold mb-3">
+                {items.label}
+              </h5>
+              <p className="text-base sm:text-lg">{items.desc}</p>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
 
       <div className="relative">
         <img

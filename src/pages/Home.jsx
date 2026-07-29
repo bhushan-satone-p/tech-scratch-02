@@ -28,7 +28,7 @@ const Home = () => {
         ]}
       />
       <HomeBanner />
-      <InnovationAtCore />
+      {/* <InnovationAtCore /> */}
       {/* <RoughTwo /> */}
       <InnovationHub />
       <DigitalExcellence data={digitalExcellence} />

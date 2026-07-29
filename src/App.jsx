@@ -18,6 +18,7 @@ import Header from "./sections/Header";
 import Footer from "./sections/Footer";
 import { useEffect } from "react";
 // import ScrollToTop from './components/ScrollToTop';
+import { Toaster } from "sonner";
 
 // const App = () => {
 //   return (
@@ -72,6 +73,18 @@ const RootLayout = () => {
       {/* <ScrollRestoration /> */}
       {/* ----- this renders the active page component ----- */}
       <Outlet />
+      <Toaster
+        position="top-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={true}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
       <Footer />
     </>
   );

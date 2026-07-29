@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const DynamicInteractiveIcon = ({ isActivated, isLast, pin }) => {
   return (
     <div
-      className="absolute xl:flex flex-col items-center justify-end hidden"
+      className="absolute xl:flex flex-col items-center justify-end hidden z-30"
       style={{
         left: isLast ? undefined : pin.left,
         right: isLast ? pin.right : undefined,
@@ -20,7 +20,7 @@ const DynamicInteractiveIcon = ({ isActivated, isLast, pin }) => {
       >
         {/* ----- the floating technology bubble badge ----- */}
         <motion.div
-          className="relative z-30 "
+          className="relative z-40 group point-events-auto"
           initial={{ y: -6, scale: 0.6 }}
           animate={isActivated ? { y: -pin.rodHeight, scale: 1 } : []}
           transition={{
@@ -33,7 +33,12 @@ const DynamicInteractiveIcon = ({ isActivated, isLast, pin }) => {
           <img
             src={`./images/${pin?.icon}.png`}
             alt={pin?.name}
-            className="w-18 h-18"
+            className="w-18 h-18 transition-opacity duration-300 opacity-100 group-hover:opacity-0"
+          />
+          <img
+            src={`./images/${pin?.original}.png`}
+            alt={pin?.name}
+            className="w-18 h-18 absolute top-0 left-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100"
           />
         </motion.div>
 

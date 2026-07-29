@@ -1,8 +1,8 @@
-import HeadingButton from "../components/HeadingButton";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 import FormikError from "../components/FormikError";
-import AnimatedHeading from '../components/AnimatedHeading';
+import AnimatedHeading from "../components/AnimatedHeading";
+import { toast } from "sonner";
 
 const ContactForm = () => {
   const initialValues = {
@@ -46,7 +46,7 @@ const ContactForm = () => {
   const handleSubmit = (values, { setSubmitting, resetForm }) => {
     console.log("formData :-", values);
     setTimeout(() => {
-      alert(
+      toast.success(
         "Thank you for reaching out! Our digital experts will respond with smart solutions promptly.",
       );
       setSubmitting(false);
@@ -54,19 +54,23 @@ const ContactForm = () => {
     }, 1200);
   };
 
-  const headingOne = [
-    {text: 'Get in Touch'}
-  ];
+  const headingOne = [{ text: "Get in Touch" }];
 
   return (
     <section className="py-12">
-      <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 xl:gap-60 items-center">
+      <div className="max-w-360 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 xl:gap-60 items-center px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         {/* ----- ----- left side ----- ----- */}
-        <div className="space-y-8">
+        <div className="space-y-8 max-w-120">
           <div>
-            <HeadingButton text="contact us" />
+            {/* <HeadingButton text="contact us" /> */}
+            <span className="text-(--secondary-color) capitalize py-2.5 w-fit text-start">
+              contact us
+            </span>
             {/* <h1 className="text-5xl mt-4">Get in Touch</h1> */}
-            <AnimatedHeading textChunks={headingOne} className='mt-4' />
+            <AnimatedHeading textChunks={headingOne} className="mt-4" />
+            <p class="text-base sm:text-lg">
+              Have questions? Contact us — we’re here to help!
+            </p>
           </div>
           <div className="space-y-2.5">
             <div className="flex items-center gap-3.5 bg-[#1c1c1c] py-4 px-5 rounded-full">
@@ -74,8 +78,10 @@ const ContactForm = () => {
                 <img src="./images/svg/location.svg" alt="location" />
               </div>
               <div>
-                <p className="font-semibold text-lg">Office location</p>
-                <p className="text-(--text-color)">
+                <p className="text-lg sm:text-xl font-semibold">
+                  Office location
+                </p>
+                <p className="text-(--text-color) text-base sm:text-lg">
                   123 Innovation Drive, Suite 400, Tech City, CA 90210
                 </p>
               </div>
@@ -85,9 +91,9 @@ const ContactForm = () => {
                 <img src="./images/svg/mailId.svg" alt="mailId" />
               </div>
               <div>
-                <p className="font-semibold text-lg">Mail Id</p>
+                <p className="text-lg sm:text-xl font-semibold">Mail Id</p>
                 <a
-                  className="text-(--text-color)"
+                  className="text-(--text-color) text-base sm:text-lg"
                   href="mailto:Dummy@gmail.com"
                 >
                   Dummy@gmail.com
@@ -99,8 +105,11 @@ const ContactForm = () => {
                 <img src="./images/svg/contact.svg" alt="contact" />
               </div>
               <div>
-                <p className="font-semibold text-lg">Contact</p>
-                <a className="text-(--text-color)" href="tel:+15551234567">
+                <p className="text-lg sm:text-xl font-semibold">Contact</p>
+                <a
+                  className="text-(--text-color) text-base sm:text-lg"
+                  href="tel:+15551234567"
+                >
                   +1 (555) 123-4567
                 </a>
               </div>
@@ -166,7 +175,7 @@ const ContactForm = () => {
                 <Field
                   as="textarea"
                   type="text"
-                  className="w-full h-32 border-2 border-(--secondary-color)/20 rounded-lg px-4 py-3 outline-2 focus:outline-(--primary-color)"
+                  className="w-full h-32 border-[#555] rounded-lg px-4 py-3 outline hover:outline-(primary-color) focus:outline-(--primary-color) mt-1"
                   name="message"
                 />
                 <FormikError name="message" />

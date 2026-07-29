@@ -21,7 +21,7 @@ const Services = () => {
   });
 
   return (
-    <section className='py-12 container mx-auto' ref={containerRef}>
+    <section className='py-12 max-w-360 px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 mx-auto' ref={containerRef}>
       <div className='relative'>
         <div className='relative lg:flex justify-center inset-0 z-10 top-64 hidden'>
           <GlowLine scale={scaleY} />

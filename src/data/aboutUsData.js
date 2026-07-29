@@ -30,25 +30,25 @@ export const iiiP = [
     icon: "innovative-solution",
     title: "Innovative Solutions",
     description:
-      "We craft advanced tech solutions that drive innovation and ensure scalable business transformation.",
+      "We craft advanced technology solutions that drive innovation, improve efficiency, support scalability, accelerate digital transformation, and create sustainable value for long-term success.",
   },
   {
     icon: "trusted-expertise",
     title: "Trusted Expertise",
     description:
-      "Our skilled team blends expertise with cutting-edge solutions to deliver reliable, effective results.",
+      "Our skilled professionals combine technical expertise with innovative thinking to deliver reliable solutions, measurable outcomes, exceptional performance, and consistent business growth.",
   },
   {
     icon: "seamless-integration",
     title: "Seamless Integration",
     description:
-      "We build digital systems that integrate effectively, enhancing performance and improving experience",
+      "We develop connected digital systems that integrate efficiently across platforms, enhance operational performance, streamline workflows, improve collaboration, and elevate user experiences.",
   },
   {
     icon: "sustainable-growth",
     title: "Sustainable Growth",
     description:
-      "Our technical strategies foster innovation and adaptability, ensuring long-term sustainable success",
+      "Our strategic technology solutions promote adaptability, encourage innovation, strengthen organizational capabilities, support continuous improvement, and drive long-term business growth.",
   },
 ];
 
@@ -57,21 +57,21 @@ export const technologyLeadingChange = [
     number: 1,
     title: "Advanced Systems",
     description:
-      "We implement advanced technical systems that optimize business operations and workflows.",
+      "We implement advanced technical systems that optimize business operations, streamline workflows, improve productivity, enhance efficiency, and support sustainable organizational growth.",
     icon: "advanced-system",
   },
   {
     number: 2,
     title: "Digital Excellence",
     description:
-      "Our solutions deliver innovative virtual experiences that enhance efficiency and results.",
+      "Our solutions deliver innovative digital experiences that strengthen engagement, improve performance, maximize efficiency, create value, and drive measurable business results.",
     icon: "digital-excellence",
   },
   {
     number: 3,
     title: "Trusted Innovation",
     description:
-      "We provide reliable tech frameworks that drive innovation, scalability, and business success.",
+      "We provide reliable technology frameworks that encourage innovation, support scalability, enhance operational stability, accelerate progress, and contribute to long-term success.",
     icon: "trusted-innovation",
   },
 ];
@@ -80,25 +80,25 @@ export const digitalSuccessStories = [
   {
     icon: "profile-1",
     quote:
-      "The web development solutions transformed our platform with smart systems and innovation.",
+      "Their technical expertise transformed our vision into a scalable digital platform, delivering exceptional performance, reliability, and measurable operational improvements consistently.",
     name: "Aarav",
   },
   {
     icon: "profile-2",
     quote:
-      "Their smart digital engineering consistently fostered innovation, efficiency, and continuous growth.",
+      "With them, every milestone reflected strategic planning, transparent collaboration, and engineering precision, resulting in resilient solutions supporting sustainable growth and innovation.",
     name: "Nisha T",
   },
   {
     icon: "profile-1",
     quote:
-      "Reliable next-gen framework empowered our operations, driving efficiency and transformation.",
+      "The team's structured development approach simplified complex requirements, creating secure, adaptable systems that enhanced productivity, efficiency, and long-term business confidence.",
     name: "Neeraj",
   },
   {
     icon: "profile-2",
     quote:
-      "Their cybersecurity solutions ensured reliable protection and intelligent systems for operations.",
+      "Outstanding execution, intelligent problem-solving, and continuous optimization delivered future-ready technology solutions exceeding expectations while strengthening our digital capabilities.",
     name: "Priya M",
   },
 ];

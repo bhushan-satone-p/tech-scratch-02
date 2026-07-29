@@ -34,10 +34,10 @@ const CounterCard = ({ title, endValue, unit, decimals = 0 }) => {
     <>
       <motion.div
         ref={ref}
-        className="text-center bg-white/5 py-12 sm:py-24 rounded-4xl relative"
+        className="text-center bg-white/5 py-8 rounded-4xl relative flex gap-4 flex-col"
       >
-        <h6 className="text-2xl mb-2">{title}</h6>
-        <div className="text-5xl sm:text-7xl text-(--primary-color)">
+        <h6 className="text-xl mb-2">{title}</h6>
+        <div className="text-4xl text-(--primary-color)">
           <motion.span>{rounded}</motion.span>
           {unit}
         </div>

@@ -49,8 +49,8 @@ const InnovationFuelingCard = ({ card, idx, progress, isMobileOrTablet }) => {
           "0 12px 48px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
       }}
     >
-      <h3 className="text-2xl font-medium mb-4 w-14">{card.label}</h3>
-      <p className="text-(--text-color) text-lg">{card.desc}</p>
+      <h3 className="text-lg sm:text-xl font-semibold mb-4">{card.label}</h3>
+      <p className="text-base sm:text-lg">{card.desc}</p>
     </motion.div>
   );
 };

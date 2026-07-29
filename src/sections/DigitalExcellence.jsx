@@ -1,46 +1,29 @@
-import { FaArrowRight } from "react-icons/fa6";
 import DigitalExcellenceCard from "../components/DigitalExcellenceCard";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 
 const DigitalExcellence = ({ data }) => {
-  const navigate = useNavigate();
-
   return (
-    <section className="container mx-auto py-12 min-h-screen relative">
+    <section className="max-w-360 mx-auto py-12 min-h-screen relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 overflow-hidden">
       <div className="min-h-screen">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-24 items-start">
           {/* ----- ----- left side ----- ----- */}
           <div className="lg:sticky flex justify-center flex-col lg:top-64 z-10">
             <motion.h2
-              className="text-4xl sm:text-6xl mb-6"
+              className="text-3xl sm:text-5xl mb-6"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1.4, ease: "easeOut" }}
             >
               Digital excellence <br className="sm:block hidden" /> engine, a
-              cutting edge
-              <span className="text-(--primary-color)"> platform</span>
+              cutting edge platform
             </motion.h2>
-            <p className="text-2xl text-(--text-color) mb-12">
-              Drive innovation and digital transformation with advanced
-              technology solutions and smart systems designed for efficiency.
+            <p className="text-base sm:text-lg text-white mb-12">
+              Drive innovation and tech-driven transformation with advanced
+              technology solutions and smart systems designed for efficiency,
+              scalability, reliability, enhanced performance, and sustainable
+              business growth.
             </p>
-            <motion.button
-              whileHover="hovered"
-              whileTap={{ scale: 0.95 }}
-              className="bg-(--primary-color) p-3 rounded-xl text-black cursor-pointer capitalize w-fit flex items-center gap-1.5 font-semibold"
-              onClick={() => navigate("/service")}
-            >
-              Learn More
-              <motion.span
-                variants={{ hovered: { x: 8 } }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
-              >
-                <FaArrowRight />
-              </motion.span>
-            </motion.button>
           </div>
 
           <img

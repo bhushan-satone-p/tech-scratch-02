@@ -15,16 +15,13 @@ const InnovationAtCore = () => {
   const yMovement = useTransform(scrollYProgress, [0, 1], ["-140vh", "140vh"]);
 
   return (
-    /* 1. Track height only applies on desktop (lg:). Mobile scales naturally with normal flow. */
     <div ref={scrollTrackRef} className="relative h-auto lg:h-[300vh]">
-      {/* 2. 'sticky' and 'h-screen' features are isolated to lg screens to prevent content clipping on mobile */}
       <div className="w-full overflow-hidden flex items-center bg-[url('./images/leading-the-charge-slope.png')] bg-no-repeat bg-contain bg-bottom-right lg:sticky lg:top-0 lg:h-screen">
-        {/* 3. Replaced h-screen with adaptive padding on smaller screens */}
         <section className="container min-h-screen lg:h-screen mx-auto grid items-center justify-center z-10 grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-10 py-16 lg:py-0 px-6 sm:px-12 lg:px-4">
           {/* ----- left side ----- */}
           <div className="text-center lg:text-left">
             <motion.h2
-              className="text-4xl sm:text-6xl py-4"
+              className="text-3xl sm:text-5xl py-4"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -32,11 +29,13 @@ const InnovationAtCore = () => {
             >
               Where innovation meets business growth
             </motion.h2>
-            <p className="text-(--text-color) text-xl sm:text-2xl mb-8 lg:mb-16">
-              Empowering organizations with robust technology, we drive progress
-              through advanced software, systems, and digital solutions
+            <p className="text-white text-base sm:text-lg mb-4">
+              Empowering organizations with robust tools, we drive progress through advanced software, intelligent systems, and modern technology-enabled solutions that enhance efficiency.
             </p>
-            <CommonButton text="Learn more" path="/service" />
+            <p className="text-white text-base sm:text-lg mb-4 sm:mb-8">
+              By combining strategic thinking, technical expertise, and creative problem-solving, we develop reliable digital solutions that streamline operations, and improve user experiences.
+            </p>
+            <CommonButton text="Know Us" path="/about-us" />
           </div>
 
           {/* ----- right side ----- */}

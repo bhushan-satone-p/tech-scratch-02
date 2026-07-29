@@ -77,15 +77,16 @@ const DigitalSuccessStories = ({ data }) => {
   };
 
   const headingOne = [
-    {text: 'Digital success stories'},
+    {text: 'Trusted By Digital Innovators'},
   ];
 
   return (
     <section className="py-12 w-full flex flex-col items-center overflow-hidden px-6 sm:px-0">
       {/* <h2 className="text-3xl sm:text-5xl text-center mb-16">Digitals success stories</h2> */}
-      <AnimatedHeading textChunks={headingOne} className='text-center mb-16' />
+      <AnimatedHeading textChunks={headingOne} className='text-center mb-4' />
+      <p class="text-center text-base sm:text-lg mb-12">Building confidence through exceptional technology experiences that inspire <br /> innovation accelerate growth with intelligent engineering excellence daily.</p>
       {/* ----- ----- avatars ----- ----- */}
-      <div className="flex gap-5 items-center justify-center">
+      <div className="flex gap-5 items-center justify-center px-6 sm:px-0">
         {data.map((profile, index) => {
           const isActive = current % data.length === index;
           return (
@@ -109,7 +110,7 @@ const DigitalSuccessStories = ({ data }) => {
       {/* ----- ----- cards ----- ----- */}
       <div
         ref={containerRef}
-        className="w-full overflow-visible relative mt-12"
+        className="w-full overflow-visible relative mt-12 mx-auto flex items-center"
       >
         <motion.div
           className="flex gap-5"
@@ -125,10 +126,10 @@ const DigitalSuccessStories = ({ data }) => {
             <div
               key={index}
               style={{ minWidth: `${dynamicCardWidth}px`, maxWidth: `${dynamicCardWidth}px` }}
-              className={`relative p-10 rounded-2xl backdrop-blur-xl transition-all duration-500 ease-out bg-[#1f2b1c] ${current === index ? "opacity-100 scale-100" : "opacity-45 scale-[0.9] blur-[2px]"}`}
+              className={`relative p-6 sm:p-10 rounded-2xl backdrop-blur-xl transition-all duration-500 ease-out bg-[#1f2b1c] ${current === index ? "opacity-100 scale-100" : "opacity-45 scale-[0.9] blur-[2px]"}`}
             >
-              <p className="text-xl text-[#f5f5f5]">{card.quote}</p>
-              <div className="mt-24 text-xl font-semibold">{card.name}</div>
+              <p className="text-base sm:text-lg text-[#f5f5f5]">{card.quote}</p>
+              <div className="mt-20 text-lg sm:text-xl font-semibold">{card.name}</div>
             </div>
           ))}
         </motion.div>

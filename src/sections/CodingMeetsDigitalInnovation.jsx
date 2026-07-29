@@ -38,12 +38,12 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
 
   return (
     <section
-      className="pt-12 xs:relative h-[74vh] xs:h-[94vh] md:h-screen flex flex-col items-center container mx-auto"
+      className="pt-12 xs:relative h-[74vh] xs:h-[94vh] md:h-screen flex flex-col items-center max-w-360 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0"
       ref={sectionRef}
     >
-      <div className="text-center">
+      <div className="text-center mb-6">
         <motion.h2
-          className="text-4xl sm:text-6xl mb-5 lg:w-lg mx-auto"
+          className="text-3xl sm:text-5xl mb-5 lg:w-lg mx-auto"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -51,7 +51,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
         >
           Coding meets digital innovation
         </motion.h2>
-        <p className="text-[#666] lg:w-160 mx-auto text-2xl">
+        <p className="text-white lg:w-160 mx-auto text-base sm:text-lg">
           Elevate your projects with streamlined code. Crafting efficient
           solutions for cutting-edge platforms.
         </p>
@@ -65,18 +65,18 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
       </div>
 
       {/* ----- ----- main studio scene container ----- ----- */}
-      <div className="relative w-full z-20 h-96 xs:h-105 max-w-255 xl:block hidden">
+      <div className="relative w-full z-20 h-96 xs:h-105 max-w-360 mx-auto xl:block hidden">
         {/* ----- transparent background ellipse tracks ----- */}
         <div className="absolute inset-0 flex items-center justify-center mt-20 xs:mt-72 sm:mt-82">
           <img
             src="./images/inner-ellipse.png"
             alt="inner-ellipse"
-            className="absolute w-[60%]"
+            className="absolute w-[40%]"
           />
           <img
             src="./images/middle-ellipse.png"
             alt="middle-ellipse"
-            className="absolute w-[80%]"
+            className="absolute w-[70%]"
           />
           <img
             src="./images/outer-ellipse.png"
@@ -101,7 +101,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
 
         {/* ----- ----- center robo ----- ----- */}
         <motion.div
-          className="absolute left-1/2 top-36 xs:top-60 md:top-58 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
+          className="absolute inset-0 left-1/2 top-36 xs:top-60 md:top-48 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 pointer-event-none"
           initial={{ opacity: 0, y: -380 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ type: "spring", stiffness: 15, damping: 10, delay: 2 }}

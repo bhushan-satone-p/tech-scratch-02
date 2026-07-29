@@ -1,5 +1,4 @@
 import CommonButton from '../components/CommonButton';
-import HeadingButton from '../components/HeadingButton';
 
 const TechnologyUnlockingDigitalPotential = () => {
   return (
@@ -22,9 +21,8 @@ const TechnologyUnlockingDigitalPotential = () => {
 
       {/* ----- ----- content ----- ----- */}
       <div className='relative z-20 flex flex-col items-center text-center'>
-        <HeadingButton text='Intelligent systems powering business evolution' />
-        <h2 className='text-3xl sm:text-5xl font-medium py-4 md:leading-16'>Technology unlocking <br /> digital potential</h2>
-        <p className='mb-6 text-(--text-color)'>We provide advanced solutions and smart future-ready systems that <br /> empower continuous business transformation and growth</p>
+        <h2 className='text-3xl sm:text-5xl font-medium py-4 md:leading-16'>Building Digital Solutions <br /> That Drive Growth</h2>
+        <p className='mb-6 text-base sm:text-lg'>We deliver high-performance web, mobile, IoT, cybersecurity, and API development services that help <br /> businesses innovate, scale, and stay competitive.</p>
         <CommonButton text='Contact us' path='/contact-us' />
       </div>
     </section>

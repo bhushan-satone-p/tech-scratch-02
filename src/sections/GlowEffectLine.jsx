@@ -7,7 +7,7 @@ const GlowEffectLine = () => {
 
   return (
     <section
-      className="py-12 container mx-auto relative w-full h-100 lg:h-160 flex flex-col items-center justify-center"
+      className="py-12 max-w-360 mx-auto relative w-full h-100 lg:h-160 flex flex-col items-center justify-center px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0"
       ref={sectionRef}
     >
       {/* ----- top glow bar ----- */}

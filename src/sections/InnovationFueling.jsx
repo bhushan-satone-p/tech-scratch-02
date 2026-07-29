@@ -9,7 +9,7 @@ const InnovationFueling = ({ data }) => {
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobileOrTablet(window.innerWidth < 1280); // ----- switch to gird under 1024px
+      setIsMobileOrTablet(window.innerWidth < 1280);
     };
 
     handleResize();
@@ -19,12 +19,12 @@ const InnovationFueling = ({ data }) => {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 20%", "end end"],
+    offset: ["start start", "end end"], // Updated start trigger for smooth scroll sticky track
   });
 
   const smooth = useSpring(scrollYProgress, {
-    stiffness: 50,
-    damping: 20,
+    stiffness: 60,
+    damping: 25,
     restDelta: 0.001,
   });
 
@@ -36,47 +36,42 @@ const InnovationFueling = ({ data }) => {
 
   return (
     <section
-      className="py-12 h-[60vh] px-6 lg:px-0"
       ref={containerRef}
-      style={{
-        height: isMobileOrTablet ? "auto" : "180vh",
-      }}
+      className={`relative w-full px-6 lg:px-0 py-12 ${
+        isMobileOrTablet ? "h-auto" : "h-[220vh]"
+      }`}
     >
       <div
         className={
           isMobileOrTablet
-            ? "flex flex-col items-center"
-            : "sticky top-0 h-[68vh] flex flex-col items-center justify-center overflow-hidden"
+            ? "flex flex-col items-center max-w-6xl mx-auto"
+            : "sticky top-0 h-screen w-full max-h-screen flex flex-col items-center justify-center overflow-hidden"
         }
       >
-        {/* <h2 className="text-3xl sm:text-5xl text-center">
-          Innovation fueling growth with <br /> digital systems
-        </h2> */}
+        {/* Header Section */}
         <AnimatedHeading textChunks={headingTwo} className="text-center" />
-        {/* ----- dynamic card stage container ----- */}
+        <p className="mb-6 text-base sm:text-lg text-center mt-4 max-w-2xl">
+          Our focus is delivering innovative technology solutions that enhance
+          performance, <br className="hidden sm:block" /> drive growth, and
+          create lasting business value.
+        </p>
+
+        <div className="absolute top-2/3 -translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none z-30">
+          <img
+            src="./images/innovation-fuelling-bg.png"
+            alt="innovation-fueling-bg"
+            className="w-full object-cover h-full"
+          />
+        </div>
+        {/* Card Stage Container */}
         <div
-          style={
+          className={
             isMobileOrTablet
-              ? {
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr)",
-                  gap: "24px",
-                  width: "100%",
-                  maxWidth: "900px",
-                  marginTop: "48px",
-                }
-              : {
-                  position: "relative",
-                  width: "1100px",
-                  height: "400px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  marginTop: "32px",
-                }
+              ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-225 mt-8"
+              : "relative w-full max-w-275 h-105 flex items-center justify-center mt-6"
           }
         >
-          {data.map((card, idx) => (
+          {data?.map((card, idx) => (
             <InnovationFuelingCard
               key={idx}
               card={card}

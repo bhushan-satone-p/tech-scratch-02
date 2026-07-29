@@ -42,8 +42,8 @@ const HomeBanner = () => {
             Sphere
           </motion.span>
         </h1>
-        <p className="text-lg xs:text-xl md:text-2xl mb-6">Inspiring Change Through Technology</p>
-        <CommonButton text="Learn more" path="/contact-us" />
+        <p className="text-lg sm:text-xl font-semibold mb-6">Inspiring Change Through Technology</p>
+        <CommonButton text="Explore more" path="/service" />
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-import HeadingButton from "../components/HeadingButton";
 import { easeInOut, motion } from "framer-motion";
 import AnimatedHeading from "../components/AnimatedHeading";
 
@@ -15,10 +14,9 @@ const InnovateBuildScale = () => {
         className="absolute -top-28 w-full h-full"
       />
 
-      <div className="py-12 container mx-auto flex flex-col lg:flex-row gap-12 lg:relative -xs:h-[98vh] sm:h-[92vh] md:h-screen lg:h-[84vh] xl:h-screen">
+      <div className="py-12 max-w-360 mx-auto flex flex-col lg:flex-row gap-12 lg:relative -xs:h-[98vh] sm:h-[92vh] md:h-screen lg:h-[84vh] xl:h-screen px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         {/* ----- left column visuals ----- */}
         <div className="lg:w-[36%] z-40 relative lg:top-36">
-          <HeadingButton text="innovate, build, scale" />
           {/* <h1 className="text-3xl sm:text-5xl font-medium mt-5 pb-3 leading-tight">
             Digital futures begin with intelligent innovation
           </h1> */}
@@ -26,7 +24,7 @@ const InnovateBuildScale = () => {
             textChunks={headingOne}
             className="font-medium mt-5 pb-3"
           />
-          <p className="text-(--text-color) text-lg">
+          <p className="text-base sm:text-lg">
             We deliver advanced tech solutions with flawless integration,
             empowering businesses through scalable systems and digital
             innovation that drive sustainable growth.

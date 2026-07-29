@@ -26,7 +26,7 @@ const Technologies = ({ data }) => {
   ];
 
   return (
-    <section className="container py-12 mx-auto">
+    <section className="max-w-360 py-12 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="flex items-center justify-center relative lg:h-screen">
         <div ref={sceneRef} className="relative w-full">
           {/* ----- ----- center content ----- ----- */}
@@ -44,7 +44,9 @@ const Technologies = ({ data }) => {
             >
               {activeTech.label}
             </div>
-            <p className="w-72 sm:w-96 text-[#d4d4d4]">{activeTech.desc}</p>
+            <p className="w-72 sm:w-96 text-base sm:text-lg text-[#d4d4d4]">
+              {activeTech.desc}
+            </p>
           </div>
 
           {/* ----- ----- tech node icons ----- ----- */}
@@ -60,12 +62,17 @@ const Technologies = ({ data }) => {
                     ? { ...tech.pos }
                     : {}
                 }
-                className={`relative lg:absolute shrink-0 w-18 h-18 sm:w-24 sm:h-24 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${index === activeIndex ? "border-(--primary-color) shadow-[0_0_24px_rgba(180,255,160,0.35)] scale-105 sm:scale-110 bg-[radial-gradient(circle,#c1f17e_6%,transparent_100%)]" : "border-white/40 hover:border-(--primary-color) cursor-pointer hover:bg-[radial-gradient(circle,#c1f17e_6%,transparent_100%)]"}`}
+                className={`relative group lg:absolute shrink-0 w-18 h-18 sm:w-24 sm:h-24 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${index === activeIndex ? "border-(--primary-color) shadow-[0_0_24px_rgba(180,255,160,0.35)] scale-105 sm:scale-110 bg-[radial-gradient(circle,#c1f17e_6%,transparent_100%)]" : "border-white/40 hover:border-(--primary-color) cursor-pointer hover:bg-[radial-gradient(circle,#c1f17e_6%,transparent_100%)]"}`}
               >
                 <img
                   src={`./images/svg/${tech?.icon}.svg`}
                   alt={tech?.label}
-                  className="w-8 sm:w-10 pointer-events-none"
+                  className="w-8 sm:w-10 pointer-events-none transition-opacity duration-300 opacity-100 group-hover:opacity-0"
+                />
+                <img
+                  src={`./images/${tech?.original}.png`}
+                  alt={tech?.label}
+                  className="w-8 sm:w-10 pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 opacity-0 group-hover:opacity-100"
                 />
               </button>
             ))}

@@ -15,7 +15,7 @@ const TechEmpowerment = ({ data }) => {
     >
       <div className="text-center">
         <motion.h2
-          className="text-4xl sm:text-6xl mb-2"
+          className="text-3xl sm:text-5xl mb-2"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -23,7 +23,7 @@ const TechEmpowerment = ({ data }) => {
         >
           Tech empowerment
         </motion.h2>
-        <p className="text-[#666] text-2xl lg:w-200">
+        <p className="text-white text-base sm:text-lg lg:w-200">
           Drive innovation and digital transformation with advanced technology
           solutions and smart systems designed for efficiency.
         </p>
@@ -76,13 +76,17 @@ const TechEmpowerment = ({ data }) => {
         })}
 
         {/* ----- platform stages ----- */}
-        <div className="flex justify-center items-center w-57.5 h-45">
+        <div className="flex justify-center items-center w-120 h-96 absolute top-120">
           <img src="./images/stairs.png" alt="stairs" className="w-full" />
+        </div>
+
+        <div className='absolute -bottom-14'>
+          <img src="./images/tech-empowerment-bg.png" alt="" />
         </div>
 
         {/* ----- robot ----- */}
         <motion.div
-          className=" flex items-center justify-center w-62.5 relative top-15"
+          className=" flex items-center justify-center w-64 relative -top-38"
           initial={{ opacity: 0, y: 180 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{

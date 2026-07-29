@@ -22,7 +22,7 @@ const TechnologyLeadingChange = ({ data }) => {
   const headingTwo = [{ text: "Technology leading change" }];
 
   return (
-    <section className="container py-12">
+    <section className="max-w-360 px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 mx-auto py-12">
       <div>
         {/* <h2 className="text-3xl sm:text-5xl text-center mb-2.5">
           Technology leading change
@@ -31,7 +31,7 @@ const TechnologyLeadingChange = ({ data }) => {
           textChunks={headingTwo}
           className="text-center mb-2.5"
         />
-        <p className="text-center text-lg text-(--text-color) mb-12">
+        <p className="text-center text-base sm:text-lg mb-12">
           Delivering technical services that optimize digital workflows, foster{" "}
           <br /> innovation, and achieve sustainable business growth
         </p>

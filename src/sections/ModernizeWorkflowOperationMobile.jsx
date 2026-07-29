@@ -49,7 +49,7 @@ const ModernizeWorkflowOperation = () => {
   return (
     <section className="py-12 container mx-auto">
       <motion.h2
-        className="text-4xl sm:text-6xl mb-7 lg:mb-28 text-center"
+        className="text-3xl sm:text-5xl mb-7 lg:mb-28 text-center"
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -57,6 +57,9 @@ const ModernizeWorkflowOperation = () => {
       >
         Modernize workflow <br className="md:block hidden" /> operations
       </motion.h2>
+      <p className="text-white text-base sm:text-lg lg:w-200">
+        Our structured workflow combines strategy, creativity, and technology to streamline execution, ensuring efficient delivery.
+      </p>
       <div className="grid grid-cols-1 xs:grid-cols-2 gap-4">
         {stepData.map((step, idx) => {
           const SpecificImageComponent = ImageComponents[step.icon];
@@ -68,7 +71,7 @@ const ModernizeWorkflowOperation = () => {
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
             >
-              <h4 className="text-xl font-medium text-center">{step?.label}</h4>
+              <h4 className="text-xl font-medium text-center">{step?.label}</h4>              
               <div className="relative w-32 h-32">
                 {/* ----- pass the dynamic hover state as a prop ----- */}
                 <IsometricBoxSvg isActive={isCurrentlyHovered} />

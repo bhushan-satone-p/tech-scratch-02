@@ -4,7 +4,7 @@ import {
   innovationFueling,
 } from "../data/technologyData";
 import Technologies from "../sections/Technologies";
-import DigitalConnections from "../sections/DigitalConnections";
+// import DigitalConnections from "../sections/DigitalConnections";
 import Seo from "../components/Seo";
 import GlowEffectLine from "../sections/GlowEffectLine";
 import InnovateBuildScale from "../sections/InnovateBuildScale";
@@ -31,7 +31,7 @@ const Technology = () => {
       <InnovationFueling data={innovationFueling} />
       <Technologies data={technologies} />
       <DigitalArchitects data={digitalArchitectsData} />
-      <DigitalConnections />
+      {/* <DigitalConnections /> */}
       {/* <Rough data={digitalArchitectsData} /> */}
     </>
   );

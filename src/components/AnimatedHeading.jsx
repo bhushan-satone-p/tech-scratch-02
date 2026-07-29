@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const AnimatedHeading = ({ textChunks, className, duration = 1.4 }) => {
   return (
     <motion.h2
-      className={`text-4xl sm:text-6xl ${className}`}
+      className={`text-3xl sm:text-5xl ${className}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}

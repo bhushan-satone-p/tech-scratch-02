@@ -29,16 +29,16 @@ export const faqData = [
       "Orders can be canceled within 24 hours of payment and before project work begins. Fully delivered services or activated digital products are not eligible for cancellation.",
     image: "business-service",
   },
-  {
-    question: "How can I get in touch for support or service inquiries?",
-    answer:
-      "Reach our support team via email for technical assistance, service guidance, or queries regarding web, app, IoT, or API development solutions provided through our website.",
-    image: "business-service",
-  },
-  {
-    question: "Do you provide ongoing support after services are delivered?",
-    answer:
-      "Yes, we provide flexible pricing plans for digital services, allowing businesses to select tailored packages that align with their project requirements, budgets, and digital goals.",
-    image: "business-service",
-  },
+  // {
+  //   question: "How can I get in touch for support or service inquiries?",
+  //   answer:
+  //     "Reach our support team via email for technical assistance, service guidance, or queries regarding web, app, IoT, or API development solutions provided through our website.",
+  //   image: "business-service",
+  // },
+  // {
+  //   question: "Do you provide ongoing support after services are delivered?",
+  //   answer:
+  //     "Yes, we provide flexible pricing plans for digital services, allowing businesses to select tailored packages that align with their project requirements, budgets, and digital goals.",
+  //   image: "business-service",
+  // },
 ];

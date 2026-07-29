@@ -66,34 +66,35 @@ const ModernTransformation = ({ data }) => {
   }, [data.length]);
 
   const CX = 250;
-  const CY = 250;
-  const R_OUT = 180;
-  const R_MID = 135;
-  const R_IN = 95;
+  const CY = 290;
+  const R_OUT = 280;
+  const R_MID = 220;
+  const R_IN = 160;
   const orbPos = toXY(orbAngle, R_OUT);
   const activePoint = data[activeIdx];
 
   // Labels radius placement
   const labelRadius = R_OUT + 30;
 
-  const headingTwo = [{ text: "Modern transformation with (website name)" }];
+  const headingTwo = [{ text: "Catalysts Of Positive Change" }];
 
   return (
-    <section className="container py-12 mx-auto relative flex flex-col items-center select-none">
+    <section className="max-w-360 py-12 mx-auto relative flex flex-col items-center select-none px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="text-center mb-10 sm:mb-16">
         {/* <h2 className="text-3xl sm:text-5xl mb-3">
           Modern transformation with (website name)
         </h2> */}
         <AnimatedHeading textChunks={headingTwo} className="mb-3" />
-        <p className="text-lg text-[#666666]">
-          Empowering enterprises through advanced tech solutions and <br />
-          systems built for innovation, scalability, and lasting growth
+        <p className="text-base sm:text-lg">
+          Empowering enterprises through advanced tech solutions and{" "}
+          <br className="hidden md:block" />
+          systems built for innovation, scalability, and lasting growth.
         </p>
       </div>
 
       {/* ----- ----- orbital layout wrapper ----- ----- */}
       {/* On large displays, expand max-width limits to avoid clipping spacious descriptions */}
-      <div className="mx-auto w-full max-w-[500px] lg:max-w-[850px] flex flex-col items-center justify-center relative pb-10 lg:pb-20 px-4">
+      <div className="mx-auto w-full max-w-125 lg:max-w-212 flex flex-col items-center justify-center relative sm:pb-10 lg:pb-20 px-4">
         {/* ----- ambient radial glow ----- */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -105,9 +106,9 @@ const ModernTransformation = ({ data }) => {
 
         {/* ----- main layout track canvas ----- */}
         {/* We fix the direct core canvas constraints on large displays to preserve the 1:1 ring scaling */}
-        <div className="flex items-center justify-center relative w-full lg:w-[500px] aspect-square">
+        <div className="flex items-center justify-center relative w-full lg:w-125 aspect-square">
           {/* ----- center video ----- */}
-          <div className="absolute overflow-hidden flex items-center justify-center z-20 w-[36%] h-[36%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full">
+          <div className="absolute overflow-hidden flex items-center justify-center z-20 w-[60%] h-[60%] top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full">
             <video
               autoPlay
               muted
@@ -150,7 +151,7 @@ const ModernTransformation = ({ data }) => {
               cy={CY}
               r={R_OUT}
               fill="rgba(74,222, 128, 0.025)"
-              strokeWidth={0.2}
+              strokeWidth={1}
             />
             <circle
               cx={CX}
@@ -158,7 +159,8 @@ const ModernTransformation = ({ data }) => {
               r={R_OUT}
               fill="none"
               stroke="rgba(74, 222, 128, 0.8)"
-              strokeWidth={0.2}
+              strokeWidth={1}
+              strokeDasharray="0"
             />
             <circle
               cx={CX}
@@ -272,9 +274,9 @@ const ModernTransformation = ({ data }) => {
                   y={CY + p.y + 5}
                   textAnchor={anchor}
                   fontWeight={700}
-                  fill={isAct ? "#4ade80" : "rgba(255, 255, 255, 0.35)"}
+                  fill={isAct ? "#4ade80" : "#fff"}
                   style={{ transition: "fill 0.5s ease" }}
-                  className="text-base sm:text-lg select-none pointer-events-none"
+                  className="text-lg sm:text-xl select-none pointer-events-none"
                 >
                   {pt.label}
                 </text>
@@ -362,15 +364,15 @@ const ModernTransformation = ({ data }) => {
             // Normalize angle between 0 and 360
             const a = ((pt.angle % 360) + 360) % 360;
 
-            let alignmentClass = "-translate-x-1/2 -translate-y-1/2"; // fallback center
+            let alignmentClass = "-translate-x-1/2 -translate-y-1/2"; // --- fallback center
             if (a >= 0 && a < 90)
-              alignmentClass = "translate-x-4 -translate-y-1/4"; // Top-Right: shift right, down slightly
+              alignmentClass = "translate-x-[40%] -translate-y-1/4"; // --- Top-Right: shift right, down slightly
             if (a >= 90 && a < 180)
-              alignmentClass = "translate-x-4 -translate-y-3/4"; // Bottom-Right: shift right, up slightly
+              alignmentClass = "translate-x-[40%] -translate-y-2/4"; // --- Bottom-Right: shift right, up slightly
             if (a >= 180 && a < 270)
-              alignmentClass = "-translate-x-[105%] -translate-y-3/4"; // Bottom-Left: shift left, up slightly
+              alignmentClass = "-translate-x-[105%] -translate-y-2/4"; // --- Bottom-Left: shift left, up slightly
             if (a >= 270 && a <= 360)
-              alignmentClass = "-translate-x-[105%] -translate-y-1/4"; // Top-Left: shift left, down slightly
+              alignmentClass = "-translate-x-[105%] -translate-y-1/4"; // --- Top-Left: shift left, down slightly
 
             return (
               <div
@@ -396,7 +398,7 @@ const ModernTransformation = ({ data }) => {
         </div>
 
         {/* ----- MOBILE COMPACT FALLBACK CONTAINER (DISPLAYED BELOW LG) ----- */}
-        <div className="block lg:hidden w-72 mt-8 px-4 z-40 min-h-24">
+        <div className="block lg:hidden w-72 mt-18 xs:mt-32 px-4 z-40 min-h-24">
           <ContentCard
             key={activePoint.id + "-" + pauseKey + "-mobile"}
             point={activePoint}

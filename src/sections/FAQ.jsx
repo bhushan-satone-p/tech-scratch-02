@@ -10,11 +10,12 @@ const FAQ = () => {
 
   return (
     <section className="py-12">
-      <div className="container mx-auto items-center">
+      <div className="max-w-360 mx-auto items-center px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         {/* <h1 className="text-center text-5xl mb-7">
           Frequently asked questions
         </h1> */}
         <AnimatedHeading textChunks={headingOne} className="text-center mb-7" />
+        <p class="mb-6 text-base sm:text-lg text-center">Quick answers to frequently asked questions to help you get started with ease.</p>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
           {/* ----- ----- Left Side (Questions List) ----- ----- */}
           <div className="flex flex-col gap-3">
@@ -28,7 +29,7 @@ const FAQ = () => {
                     onClick={() => setActiveIndex(index)}
                     className={`flex justify-between py-6 rounded-2xl transition-all duration-300 hover:bg-(--primary-color)/40 ${isOpen ? "bg-(--primary-color)/40 lg:rounded-2xl rounded-b-none" : "bg-white/10"} cursor-pointer px-7`}
                   >
-                    <span className="text-white text-start">
+                    <span className="text-white text-start text-base sm:text-lg">
                       {item.question}
                     </span>
                     <div
@@ -41,7 +42,7 @@ const FAQ = () => {
                   {/* Mobile View: Answer reveals right below the button (Hidden on LG screens and up) */}
                   {isOpen && (
                     <div className="block lg:hidden bg-[#566338] rounded-b-2xl p-6 border-t border-white/5 space-y-6 animate-in fade-in slide-in-from-top-2 duration-300">
-                      <p className="text-base text-white/80 text-start">
+                      <p className="text-base sm:text-lg text-white/80 text-start">
                         {item.answer}
                       </p>
                       <div className="flex justify-center">
@@ -75,7 +76,7 @@ const FAQ = () => {
               key={activeIndex}
               className="space-y-8 animate-in fade-in slide-in-from-bottom-3 duration-500"
             >
-              <p className="text-lg text-white/60">
+              <p className="text-base sm:text-lg text-white">
                 {faqData[activeIndex].answer}
               </p>
               <div className="flex justify-center">

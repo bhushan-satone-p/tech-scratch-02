@@ -9,15 +9,16 @@ const IIIP = ({ data }) => {
   ];
 
   return (
-    <section className="py-12 container mx-auto">
+    <section className="py-12 max-w-360 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="max-w-5xl mx-auto">
         {/* <h2 className="text-3xl sm:text-5xl leading-10 sm:leading-14 text-center mb-16">
           Innovation, Integration, Infinite <br className='sm:block hidden' /> Possibilities
         </h2> */}
         <AnimatedHeading
           textChunks={headingTwo}
-          className="leading-10 sm:leading-14 text-center mb-16"
+          className="leading-10 sm:leading-14 text-center"
         />
+        <p class="text-base sm:text-lg my-8">We combine innovation, expertise, as well as reliability to deliver impactful solutions that support growth and success.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {data?.map((feature, index) => (
             <FeatureCard key={index} feature={feature} />

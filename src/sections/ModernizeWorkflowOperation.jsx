@@ -75,17 +75,20 @@ const ModernizeWorkflowOperation = () => {
   });
 
   return (
-    <section className="mt-24 h-[300vh] relative w-full" ref={containerRef}>
+    <section className="mt-24 h-[300vh] relative w-full py-20" ref={containerRef}>
       <div className="sticky h-screen top-0 flex flex-col items-center justify-center overflow-hidden container mx-auto">
         <motion.h2
-          className="text-4xl sm:text-6xl mb-28 text-center"
+          className="text-3xl sm:text-5xl mb-28 text-center"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: "easeOut" }}
+          transition={{ duration: 1, ease: "easeOut" }}
         >
           Modernize workflow <br /> operations
         </motion.h2>
+        <p className="text-white text-base sm:text-lg lg:w-200">
+          Our structured workflow combines strategy, creativity, and technology to streamline execution, ensuring efficient delivery.
+        </p>
         <div className="relative w-full h-full mx-auto max-w-400 left-[16%]">
           {/* ----- render steps ----- */}
           {stepData.map((step, idx) => {
@@ -154,7 +157,7 @@ const ModernizeWorkflowOperation = () => {
                   opacity: isVisible ? 1 : 0,
                   scale: isVisible ? 1 : 0.5,
                 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
               >
                 <img
                   src="./images/svg/arrow.svg"

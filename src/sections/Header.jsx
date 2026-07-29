@@ -10,8 +10,8 @@ const Header = () => {
 
   return (
     <>
-      <nav className="relative z-100">
-        <div className="container mx-auto flex justify-between items-center py-4 sm:py-7">
+      <nav className="sticky! top-0 z-50 bg-(--bg-color) border-b border-gray-100">
+        <div className="max-w-360 mx-auto flex justify-between items-center py-2 sm:py-4 px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
           {/* ----- ----- logo ----- ----- */}
           <Link to="/" className="flex items-center gap-2">
             <img src="./images/svg/logo.svg" alt="logo" />
@@ -25,14 +25,9 @@ const Header = () => {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className="relative px-1.5 py-3.5 text-base lg:text-xl hover:text-(--primary-color)"
+                  className={`relative px-1.5 py-3.5 text-base lg:text-xl hover:text-(--primary-color) ${isActive ? "text-(--primary-color)" : ""}`}
                 >
                   {link.name}
-
-                  {/* ----- ----- active underline ----- ----- */}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-(--primary-color) transition-all"></span>
-                  )}
                 </Link>
               );
             })}
