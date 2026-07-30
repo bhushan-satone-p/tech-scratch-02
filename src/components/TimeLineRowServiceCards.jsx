@@ -31,8 +31,8 @@ const TimeLineRowServiceCards = ({ service }) => {
           <div className="w-3 h-3 bg-(--primary-color) rounded-full shadow-[0_0_10px_#c1f17e]" />
         </div>
         <h3 className="text-2xl sm:text-4xl font-medium mb-3">{title}</h3>
-        <p className="text-base sm:text-lg font-medium mb-6">{description}</p>
-        <p className="text-base sm:text-lg">{subtext}</p>
+        <p className="text-base font-light mb-6">{description}</p>
+        <p className="text-base font-light">{subtext}</p>
       </motion.div>
 
       {/* ----- ----- icon ----- ----- */}

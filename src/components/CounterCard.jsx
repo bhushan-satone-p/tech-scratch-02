@@ -41,14 +41,12 @@ const CounterCard = ({ title, endValue, unit, decimals = 0 }) => {
           <motion.span>{rounded}</motion.span>
           {unit}
         </div>
-        {endValue === 20 && (
-          <div className="absolute bottom-0">
-            <img
-              src="./images/svg/expert-developers-bg.svg"
-              alt="expert-developers-bg"
-            />
-          </div>
-        )}
+        <div className="absolute bottom-0">
+          <img
+            src="./images/svg/expert-developers-bg.svg"
+            alt="expert-developers-bg"
+          />
+        </div>
       </motion.div>
     </>
   );

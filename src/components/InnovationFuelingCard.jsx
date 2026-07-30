@@ -6,7 +6,7 @@ const InnovationFuelingCard = ({ card, idx, progress, isMobileOrTablet }) => {
   const moveEnd = moveStart + 0.2;
 
   const finalRotate = [-12, -6, 0, 6, 12];
-  const finalX = [-600, -300, 0, 300, 600];
+  const finalX = [-520, -260, 0, 260, 520];
   const finalY = [60, 20, 10, 20, 60];
 
   // ----- Desktop transforms
@@ -41,8 +41,8 @@ const InnovationFuelingCard = ({ card, idx, progress, isMobileOrTablet }) => {
         opacity: isMobileOrTablet ? 1 : desktopOpacity,
         zIndex: isMobileOrTablet ? 1 : zIndex,
         transformOrigin: "bottom center",
-        width: isMobileOrTablet ? "auto" : "280px",
-        minHeight: isMobileOrTablet ? 'auto' : "320px",
+        width: isMobileOrTablet ? "auto" : "240px",
+        minHeight: isMobileOrTablet ? 'auto' : "280px",
         background:
           "linear-gradient(160deg, #1c2320 0%, #141918 55%, #0f1210 100%)",
         boxShadow:
@@ -50,7 +50,7 @@ const InnovationFuelingCard = ({ card, idx, progress, isMobileOrTablet }) => {
       }}
     >
       <h3 className="text-lg sm:text-xl font-semibold mb-4">{card.label}</h3>
-      <p className="text-base sm:text-lg">{card.desc}</p>
+      <p className="text-base font-light">{card.desc}</p>
     </motion.div>
   );
 };

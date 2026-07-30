@@ -48,24 +48,31 @@ body:-webkit-scrollbar {
     @apply w-full h-12 border border-[#555] rounded-lg px-4 py-3 hover:outline-(--primary-color) outline focus:outline-(--primary-color) mt-1;
   }
 }
+/* .main-bg {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2.8px);
+  -webkit-backdrop-filter: blur(2.8px);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+} */
 
 /* @media screen and (max-width: 480px) { */
-  .digital-features-bg {
-    height: clamp(150px, 225px,300px);
-  }
+.digital-features-bg {
+  height: clamp(150px, 225px, 300px);
+}
 /* } */
-
 
 /* .icon_Images:nth-child(1) {
   top: 10%;
   left: 20%;
 } */
 
-@media (width <=  992px) {
+@media (width <= 992px) {
   /* .icon-label{
   display: none; */
-/* } */
-} 
+  /* } */
+}
 
 /* Up to 767px */
 /* @media (width < 768px) {

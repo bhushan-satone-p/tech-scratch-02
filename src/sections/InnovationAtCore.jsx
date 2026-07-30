@@ -17,7 +17,7 @@ const InnovationAtCore = () => {
   return (
     <div ref={scrollTrackRef} className="relative h-auto lg:h-[300vh]">
       <div className="w-full overflow-hidden flex items-center bg-[url('./images/leading-the-charge-slope.png')] bg-no-repeat bg-contain bg-bottom-right lg:sticky lg:top-0 lg:h-screen">
-        <section className="container min-h-screen lg:h-screen mx-auto grid items-center justify-center z-10 grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-10 py-16 lg:py-0 px-6 sm:px-12 lg:px-4">
+        <section className="max-w-326 min-h-screen lg:h-screen mx-auto grid items-center justify-center z-10 grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-10 py-16 lg:py-0 px-6 sm:px-12 lg:px-4">
           {/* ----- left side ----- */}
           <div className="text-center lg:text-left">
             <motion.h2
@@ -29,10 +29,10 @@ const InnovationAtCore = () => {
             >
               Where innovation meets business growth
             </motion.h2>
-            <p className="text-white text-base sm:text-lg mb-4">
+            <p className="text-white text-base font-light mb-4">
               Empowering organizations with robust tools, we drive progress through advanced software, intelligent systems, and modern technology-enabled solutions that enhance efficiency.
             </p>
-            <p className="text-white text-base sm:text-lg mb-4 sm:mb-8">
+            <p className="text-white text-base font-light mb-4 sm:mb-8">
               By combining strategic thinking, technical expertise, and creative problem-solving, we develop reliable digital solutions that streamline operations, and improve user experiences.
             </p>
             <CommonButton text="Know Us" path="/about-us" />

@@ -15,32 +15,34 @@ const ContactForm = () => {
 
   const validationSchema = Yup.object().shape({
     firstName: Yup.string()
-      .min(2, "Too Short!")
+      .min(2, "Please enter at least 2 characters")
       .max(50, "Too Long!")
       .matches(/^[^0-9]*$/, "Numbers are not allowed in the name")
       .matches(/^\S*$/, "Spaces are not allowed in the name")
       .matches(/^[a-zA-Z]+$/, "Only alphabetic characters are allowed")
-      .required("First Name is required"),
+      .required("This First Name field is required"),
     lastName: Yup.string()
       .min(2, "Too Short!")
       .max(50, "Too Long!")
       .matches(/^[^0-9]*$/, "Numbers are not allowed in teh name")
       .matches(/^\S*$/, "Spaces are not allowed in the name")
       .matches(/^[a-zA-Z]+$/, "Only alphabetic character are allowed")
-      .required("Last Name is required"),
+      .required("This Last Name field is required"),
     emailId: Yup.string()
       .email("Invalid email format")
       .matches(
         /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
         "Invalid email format (e.g., user@example.com)",
       )
-      .required("Email ID is required"),
+      .required("This email field is required"),
     phoneNumber: Yup.string()
       .matches(/^[7-9]\d{9}$/, "Please enter a valid Mobile Number")
-      .min(10, "must be at least 10 digits")
+      .min(10, "Please enter at least 10 digits")
       .max(10, "Cannot exceed 10 digits")
-      .required("Contact number is required"),
-    message: Yup.string().required("A brief description is required"),
+      .required("This phone field is required"),
+    message: Yup.string()
+      .min(20, "Please enter at least 20 characters")
+      .required("This message field is required"),
   });
 
   const handleSubmit = (values, { setSubmitting, resetForm }) => {
@@ -58,7 +60,7 @@ const ContactForm = () => {
 
   return (
     <section className="py-12">
-      <div className="max-w-360 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 xl:gap-60 items-center px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+      <div className="max-w-326 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 xl:gap-60 items-center px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         {/* ----- ----- left side ----- ----- */}
         <div className="space-y-8 max-w-120">
           <div>
@@ -68,7 +70,7 @@ const ContactForm = () => {
             </span>
             {/* <h1 className="text-5xl mt-4">Get in Touch</h1> */}
             <AnimatedHeading textChunks={headingOne} className="mt-4" />
-            <p class="text-base sm:text-lg">
+            <p class="text-base font-light">
               Have questions? Contact us — we’re here to help!
             </p>
           </div>
@@ -81,7 +83,7 @@ const ContactForm = () => {
                 <p className="text-lg sm:text-xl font-semibold">
                   Office location
                 </p>
-                <p className="text-(--text-color) text-base sm:text-lg">
+                <p className="text-white text-base font-light">
                   123 Innovation Drive, Suite 400, Tech City, CA 90210
                 </p>
               </div>
@@ -93,7 +95,7 @@ const ContactForm = () => {
               <div>
                 <p className="text-lg sm:text-xl font-semibold">Mail Id</p>
                 <a
-                  className="text-(--text-color) text-base sm:text-lg"
+                  className="text-white text-base font-light"
                   href="mailto:Dummy@gmail.com"
                 >
                   Dummy@gmail.com
@@ -107,7 +109,7 @@ const ContactForm = () => {
               <div>
                 <p className="text-lg sm:text-xl font-semibold">Contact</p>
                 <a
-                  className="text-(--text-color) text-base sm:text-lg"
+                  className="text-white text-base font-light"
                   href="tel:+15551234567"
                 >
                   +1 (555) 123-4567

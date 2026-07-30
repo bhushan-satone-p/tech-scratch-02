@@ -79,7 +79,7 @@ const InnovationHub = () => {
         >
           Innovation hub
         </motion.h2>
-        <p className="text-base sm:text-lg text-white">
+        <p className="text-base font-light text-white">
           Our team delivers smart technology strategies and solutions,
           accelerating <br className="md:block hidden" /> business growth
           through advanced digital transformation.
@@ -94,6 +94,12 @@ const InnovationHub = () => {
           <div className="text-4xl text-(--primary-color)">
             <span>24/7</span>
           </div>
+          <div className="absolute bottom-0">
+          <img
+            src="./images/svg/expert-developers-bg.svg"
+            alt="expert-developers-bg"
+          />
+        </div>
         </div>
         <CounterCard title="Projects Delivered" endValue={20} unit="+" />
         <CounterCard title="Innovations" endValue={100} unit="%" />

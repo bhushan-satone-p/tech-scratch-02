@@ -10,11 +10,11 @@ const Header = () => {
 
   return (
     <>
-      <nav className="sticky! top-0 z-50 bg-(--bg-color) border-b border-gray-100">
-        <div className="max-w-360 mx-auto flex justify-between items-center py-2 sm:py-4 px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+      <nav className="sticky! top-3! z-50 px-6 xs:px-12 sm:px-16 ">
+        <div className="max-w-326 mx-auto flex justify-between items-center lg: rounded-full lg:shadow-md lg:bg-black/20 backdrop-blur-3xl py-2 px-6 xs:px-12 sm:px-16 lg:px-18 main-bg">
           {/* ----- ----- logo ----- ----- */}
           <Link to="/" className="flex items-center gap-2">
-            <img src="./images/svg/logo.svg" alt="logo" />
+            <img src="./images/logo.png" alt="logo" className="w-34 sm:w-42" />
           </Link>
 
           {/* ----- ----- desktop navigation ----- ----- */}
@@ -25,7 +25,7 @@ const Header = () => {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`relative px-1.5 py-3.5 text-base lg:text-xl hover:text-(--primary-color) ${isActive ? "text-(--primary-color)" : ""}`}
+                  className={`relative px-1.5 py-2.5 text-base lg:text-xl hover:text-(--primary-color) ${isActive ? "text-(--primary-color)" : ""}`}
                 >
                   {link.name}
                 </Link>

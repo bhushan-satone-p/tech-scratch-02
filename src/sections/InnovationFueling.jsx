@@ -50,9 +50,9 @@ const InnovationFueling = ({ data }) => {
       >
         {/* Header Section */}
         <AnimatedHeading textChunks={headingTwo} className="text-center" />
-        <p className="mb-6 text-base sm:text-lg text-center mt-4 max-w-2xl">
+        <p className="mb-6 text-base font-light text-center mt-4 max-w-2xl">
           Our focus is delivering innovative technology solutions that enhance
-          performance, <br className="hidden sm:block" /> drive growth, and
+          performance, drive growth, and
           create lasting business value.
         </p>
 

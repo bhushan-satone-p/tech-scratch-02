@@ -3,27 +3,29 @@ import { motion } from "framer-motion";
 
 const DigitalExcellence = ({ data }) => {
   return (
-    <section className="max-w-360 mx-auto py-12 min-h-screen relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 overflow-hidden">
+    <section className="max-w-326 mx-auto py-12 min-h-screen relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="min-h-screen">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-24 items-start">
-          {/* ----- ----- left side ----- ----- */}
-          <div className="lg:sticky flex justify-center flex-col lg:top-64 z-10">
-            <motion.h2
-              className="text-3xl sm:text-5xl mb-6"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.4, ease: "easeOut" }}
-            >
-              Digital excellence <br className="sm:block hidden" /> engine, a
-              cutting edge platform
-            </motion.h2>
-            <p className="text-base sm:text-lg text-white mb-12">
-              Drive innovation and tech-driven transformation with advanced
-              technology solutions and smart systems designed for efficiency,
-              scalability, reliability, enhanced performance, and sustainable
-              business growth.
-            </p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-24 items-stretch">
+          <div className='relative'>
+            {/* ----- ----- left side ----- ----- */}
+            <div className="lg:sticky lg:top-1/2 flex justify-center flex-col z-10">
+              <motion.h2
+                className="text-3xl sm:text-5xl mb-6"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.4, ease: "easeOut" }}
+              >
+                Digital excellence <br className="sm:block hidden" /> engine, a
+                cutting edge platform
+              </motion.h2>
+              <p className="text-base font-light text-white mb-12">
+                Drive innovation and tech-driven transformation with advanced
+                technology solutions and smart systems designed for efficiency,
+                scalability, reliability, enhanced performance, and sustainable
+                business growth.
+              </p>
+            </div>
           </div>
 
           <img

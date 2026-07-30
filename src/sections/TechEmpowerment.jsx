@@ -23,7 +23,7 @@ const TechEmpowerment = ({ data }) => {
         >
           Tech empowerment
         </motion.h2>
-        <p className="text-white text-base sm:text-lg lg:w-200">
+        <p className="text-white text-base font-light lg:w-200">
           Drive innovation and digital transformation with advanced technology
           solutions and smart systems designed for efficiency.
         </p>

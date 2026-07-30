@@ -79,13 +79,13 @@ const ModernTransformation = ({ data }) => {
   const headingTwo = [{ text: "Catalysts Of Positive Change" }];
 
   return (
-    <section className="max-w-360 py-12 mx-auto relative flex flex-col items-center select-none px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+    <section className="max-w-326 py-12 mx-auto relative flex flex-col items-center select-none px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="text-center mb-10 sm:mb-16">
         {/* <h2 className="text-3xl sm:text-5xl mb-3">
           Modern transformation with (website name)
         </h2> */}
         <AnimatedHeading textChunks={headingTwo} className="mb-3" />
-        <p className="text-base sm:text-lg">
+        <p className="text-base font-light">
           Empowering enterprises through advanced tech solutions and{" "}
           <br className="hidden md:block" />
           systems built for innovation, scalability, and lasting growth.

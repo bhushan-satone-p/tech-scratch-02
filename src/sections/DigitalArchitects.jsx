@@ -64,13 +64,14 @@ const DigitalArchitects = ({ data }) => {
           {
             y: 0,
             opacity: 1,
-            duration: 1,
+            // duration: 1,
             ease: "power3.out",
             stagger: 0.16, // Stagger cards timing sequence
             scrollTrigger: {
               trigger: gridContainerRef.current,
               start: "top 50%",
               // markers: "false",
+              // end: 'top -400px',
               toggleActions: "play none none none",
             },
           },
@@ -114,13 +115,13 @@ const DigitalArchitects = ({ data }) => {
   ];
 
   return (
-    <section className="py-12 max-w-360 mx-auto relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 overflow-hidden">
+    <section className="py-12 max-w-326 mx-auto relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 overflow-hidden">
       <div className="text-center mb-12">
         <AnimatedHeading
           textChunks={headingTwo}
           className="font-medium mb-2.5"
         />
-        <p className="text-base sm:text-lg">
+        <p className="text-base font-light">
           Smart teams deliver advanced digital systems for{" "}
           <br className="sm:block hidden" /> future-ready business growth
           strategies.
@@ -148,7 +149,7 @@ const DigitalArchitects = ({ data }) => {
                 <h5 className="text-lg sm:text-xl font-semibold mb-3">
                   {items?.label}
                 </h5>
-                <p className="text-base sm:text-lg">{items?.desc}</p>
+                <p className="text-base font-light">{items?.desc}</p>
               </div>
             </div>
           ))}
@@ -170,7 +171,7 @@ const DigitalArchitects = ({ data }) => {
               <h5 className="text-lg sm:text-xl font-semibold mb-3">
                 {items.label}
               </h5>
-              <p className="text-base sm:text-lg">{items.desc}</p>
+              <p className="text-base font-light">{items.desc}</p>
             </div>
           </div>
         ))}

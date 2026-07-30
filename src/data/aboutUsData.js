@@ -80,25 +80,25 @@ export const digitalSuccessStories = [
   {
     icon: "profile-1",
     quote:
-      "Their technical expertise transformed our vision into a scalable digital platform, delivering exceptional performance, reliability, and measurable operational improvements consistently.",
-    name: "Aarav",
+      "We embrace evolving technologies and creative problem-solving to deliver modern digital solutions that help businesses adapt, innovate, and achieve long-term competitive success.",
+    name: "Forward Thinking",
   },
   {
     icon: "profile-2",
     quote:
-      "With them, every milestone reflected strategic planning, transparent collaboration, and engineering precision, resulting in resilient solutions supporting sustainable growth and innovation.",
-    name: "Nisha T",
+      "Understanding business goals enables us to develop personalised technology solutions that improve efficiency, enhance experiences, and deliver measurable results through meaningful collaboration.",
+    name: "Customer Success",
   },
   {
     icon: "profile-1",
     quote:
-      "The team's structured development approach simplified complex requirements, creating secure, adaptable systems that enhanced productivity, efficiency, and long-term business confidence.",
-    name: "Neeraj",
+      "Every solution is engineered with precision, tested thoroughly, and refined continuously to ensure dependable performance, lasting reliability, and exceptional digital experiences across every project.",
+    name: "Quality Commitment",
   },
   {
     icon: "profile-2",
     quote:
-      "Outstanding execution, intelligent problem-solving, and continuous optimization delivered future-ready technology solutions exceeding expectations while strengthening our digital capabilities.",
-    name: "Priya M",
+      "Every solution is designed to support sustainable business growth, maximize operational efficiency, and create measurable value that continues delivering results well beyond implementation.",
+    name: "Long-Term Value",
   },
 ];

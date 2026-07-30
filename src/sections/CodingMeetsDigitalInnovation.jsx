@@ -38,7 +38,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
 
   return (
     <section
-      className="pt-12 xs:relative h-[74vh] xs:h-[94vh] md:h-screen flex flex-col items-center max-w-360 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0"
+      className="pt-12 xs:relative h-[74vh] xs:h-[94vh] md:h-screen flex flex-col items-center max-w-326 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0"
       ref={sectionRef}
     >
       <div className="text-center mb-6">
@@ -51,7 +51,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
         >
           Coding meets digital innovation
         </motion.h2>
-        <p className="text-white lg:w-160 mx-auto text-base sm:text-lg">
+        <p className="text-white lg:w-160 mx-auto text-base font-light">
           Elevate your projects with streamlined code. Crafting efficient
           solutions for cutting-edge platforms.
         </p>
@@ -65,9 +65,9 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
       </div>
 
       {/* ----- ----- main studio scene container ----- ----- */}
-      <div className="relative w-full z-20 h-96 xs:h-105 max-w-360 mx-auto xl:block hidden">
+      <div className="relative w-full z-20 h-96 xs:h-[80vh] max-w-360 mx-auto xl:block hidden">
         {/* ----- transparent background ellipse tracks ----- */}
-        <div className="absolute inset-0 flex items-center justify-center mt-20 xs:mt-72 sm:mt-82">
+        <div className="absolute inset-0 flex items-center justify-center">
           <img
             src="./images/inner-ellipse.png"
             alt="inner-ellipse"

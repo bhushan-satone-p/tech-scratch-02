@@ -14,6 +14,7 @@ export const servicesData = [
       "We engineer highly scalable application solutions leveraging advanced technologies and intelligent systems, transforming digital platforms to enable innovation, improve accessibility, enhance engagement, and optimize performance.",
     subtext:
       "Our app development services empower businesses with smart platforms and connected experiences, delivering innovative functionality, improved efficiency, measurable outcomes, seamless usability, and sustainable growth.",
+    icon: 'application-development',
     align: false,
   },
   {

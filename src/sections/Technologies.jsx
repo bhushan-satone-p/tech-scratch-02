@@ -44,7 +44,7 @@ const Technologies = ({ data }) => {
             >
               {activeTech.label}
             </div>
-            <p className="w-72 sm:w-96 text-base sm:text-lg text-[#d4d4d4]">
+            <p className="w-72 sm:w-96 text-base font-light text-[#d4d4d4]">
               {activeTech.desc}
             </p>
           </div>

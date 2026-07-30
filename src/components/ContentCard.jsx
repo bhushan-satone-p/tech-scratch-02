@@ -17,7 +17,7 @@ const ContentCard = ({ point, isMobile }) => {
       </h3> */}
 
       {/* Description */}
-      <p className="text-base sm:text-lg text-white font-normal leading-relaxed max-w-xs">
+      <p className="text-base text-white font-light leading-relaxed max-w-xs">
         {point.desc}
       </p>
     </motion.div>

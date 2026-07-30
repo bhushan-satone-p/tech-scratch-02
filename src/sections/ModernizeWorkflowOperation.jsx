@@ -54,10 +54,10 @@ const ModernizeWorkflowOperation = () => {
   ];
 
   const arrowsData = [
-    { posClass: "top-[14%] left-[14%]" },
-    { posClass: "top-[30%] left-[28%]" },
-    { posClass: "top-[46%] left-[42%]" },
-    { posClass: "top-[66%] left-[44%]" },
+    { posClass: "top-[16%] left-[16%]" },
+    { posClass: "top-[32%] left-[30%]" },
+    { posClass: "top-[48%] left-[44%]" },
+    { posClass: "top-[68%] left-[44%]" },
   ];
 
   // ----- monitor the scroll layout progression using framer motion hooks
@@ -75,98 +75,117 @@ const ModernizeWorkflowOperation = () => {
   });
 
   return (
-    <section className="mt-24 h-[300vh] relative w-full py-20" ref={containerRef}>
-      <div className="sticky h-screen top-0 flex flex-col items-center justify-center overflow-hidden container mx-auto">
-        <motion.h2
-          className="text-3xl sm:text-5xl mb-28 text-center"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut" }}
-        >
-          Modernize workflow <br /> operations
-        </motion.h2>
-        <p className="text-white text-base sm:text-lg lg:w-200">
-          Our structured workflow combines strategy, creativity, and technology to streamline execution, ensuring efficient delivery.
-        </p>
-        <div className="relative w-full h-full mx-auto max-w-400 left-[16%]">
-          {/* ----- render steps ----- */}
-          {stepData.map((step, idx) => {
-            const { label, posClass, icon } = step;
-            const isActive = activeIdx === idx;
-            const sequenceIdx = idx * 2;
-            const isVisible = visibleCount >= sequenceIdx + 1;
-            const SpecificImageComponent = ImageComponents[icon];
+    <section
+      className="mt-24 h-[300vh] relative w-full py-20"
+      ref={containerRef}
+    >
+      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+          <img
+            src="./images/modernize-bg.png"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover opacity-60"
+          />
+          <img
+            src="./images/modernize-bg-bg.png"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover opacity-90 mix-blend-screen"
+          />
+        </div>
 
-            return (
-              <motion.div
-                key={`step-${idx}`}
-                className={`absolute flex flex-col items-center ${posClass}`}
-                animate={{
-                  opacity: isVisible ? 1 : 0,
-                  y: isVisible ? 0 : 32,
-                  scale: isVisible ? 1 : 0.75,
-                }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                onMouseEnter={() => setActiveIdx(idx)}
-                onMouseLeave={() => setActiveIdx(null)}
-              >
-                {/* ----- isometric box container ----- */}
-                <div className="relative h-32 w-32">
-                  <h4 className="text-xl font-medium text-center mb-4">
-                    {label}
-                  </h4>
-                  <div className="relative">
-                    <IsometricBoxSvg isActive={isActive} />
-                    <div className="top-[20%] left-[32%] z-30 absolute w-12 h-auto">
-                      {/* <img
+        <div className="max-w-326 mx-auto h-full w-full flex flex-col items-center justify-start pt-12 relative z-10">
+          <motion.h2
+            className="text-3xl sm:text-5xl text-center mb-8"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          >
+            Modernize workflow <br /> operations
+          </motion.h2>
+          <p className="text-white text-base font-light text-center mb-28">
+            Our structured workflow combines strategy, creativity, and
+            technology to streamline execution,<br className='md:block hidden' /> ensuring efficient delivery.
+          </p>
+          <div className="relative w-full h-full mx-auto max-w-400 left-[16%]">
+            {/* ----- render steps ----- */}
+            {stepData.map((step, idx) => {
+              const { label, posClass, icon } = step;
+              const isActive = activeIdx === idx;
+              const sequenceIdx = idx * 2;
+              const isVisible = visibleCount >= sequenceIdx + 1;
+              const SpecificImageComponent = ImageComponents[icon];
+
+              return (
+                <motion.div
+                  key={`step-${idx}`}
+                  className={`absolute flex flex-col items-center ${posClass}`}
+                  animate={{
+                    opacity: isVisible ? 1 : 0,
+                    y: isVisible ? 0 : 32,
+                    scale: isVisible ? 1 : 0.75,
+                  }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onMouseLeave={() => setActiveIdx(null)}
+                >
+                  {/* ----- isometric box container ----- */}
+                  <div className="relative h-32 w-32">
+                    <h4 className="text-xl font-medium text-center mb-4">
+                      {label}
+                    </h4>
+                    <div className="relative">
+                      <IsometricBoxSvg isActive={isActive} />
+                      <div className="top-[20%] left-[32%] z-30 absolute w-12 h-auto">
+                        {/* <img
                         src={`./images/svg/${icon}.svg`}
                         alt={label}
                         className="w-12 h-12"
                       /> */}
-                      {
-                        SpecificImageComponent ? (
-                          <SpecificImageComponent isActive={isActive} />
-                        ) : (
-                          ""
-                        )
-                        // <img src={`/images/${imageUrl}.svg`} alt="" />
-                      }
-                      {/* <SpecificImageComponent isActive={isActive} /> */}
+                        {
+                          SpecificImageComponent ? (
+                            <SpecificImageComponent isActive={isActive} />
+                          ) : (
+                            ""
+                          )
+                          // <img src={`/images/${imageUrl}.svg`} alt="" />
+                        }
+                        {/* <SpecificImageComponent isActive={isActive} /> */}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
+                </motion.div>
+              );
+            })}
 
-          {/* ----- render arrow connectors ----- */}
-          {arrowsData?.map((arrow, idx) => {
-            const sequenceIdx = idx * 2 + 1;
-            const isVisible = visibleCount >= sequenceIdx + 1;
-            const isLastArrow = idx === arrowsData.length - 1;
-            const rotationClass = isLastArrow
-              ? "rotate-[130deg]"
-              : "rotate-[14deg]";
+            {/* ----- render arrow connectors ----- */}
+            {arrowsData?.map((arrow, idx) => {
+              const sequenceIdx = idx * 2 + 1;
+              const isVisible = visibleCount >= sequenceIdx + 1;
+              const isLastArrow = idx === arrowsData.length - 1;
+              const rotationClass = isLastArrow
+                ? "rotate-[130deg]"
+                : "rotate-[14deg]";
 
-            return (
-              <motion.div
-                key={`arrow-${idx}`}
-                className={`absolute ${arrow.posClass} ${rotationClass}`}
-                animate={{
-                  opacity: isVisible ? 1 : 0,
-                  scale: isVisible ? 1 : 0.5,
-                }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-              >
-                <img
-                  src="./images/svg/arrow.svg"
-                  alt="arrow"
-                  className="w-6 h-6"
-                />
-              </motion.div>
-            );
-          })}
+              return (
+                <motion.div
+                  key={`arrow-${idx}`}
+                  className={`absolute ${arrow.posClass} ${rotationClass}`}
+                  animate={{
+                    opacity: isVisible ? 1 : 0,
+                    scale: isVisible ? 1 : 0.5,
+                  }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                >
+                  <img
+                    src="./images/svg/arrow.svg"
+                    alt="arrow"
+                    className="w-6 h-6"
+                  />
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

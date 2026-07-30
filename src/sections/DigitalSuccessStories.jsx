@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
-import AnimatedHeading from '../components/AnimatedHeading';
+import AnimatedHeading from "../components/AnimatedHeading";
 
 const DigitalSuccessStories = ({ data }) => {
   const [current, setCurrent] = useState(data.length);
@@ -34,7 +34,7 @@ const DigitalSuccessStories = ({ data }) => {
           currentCardWidth = 560;
         } else if (windowWidth < 1024) {
           currentCardWidth = 640;
-        };
+        }
 
         setDynamicCardWidth(currentCardWidth);
         const totalCardWidth = currentCardWidth + gap;
@@ -76,17 +76,23 @@ const DigitalSuccessStories = ({ data }) => {
     if (isTransitioning) setCurrent((prev) => prev + 1);
   };
 
-  const headingOne = [
-    {text: 'Trusted By Digital Innovators'},
+  const headingTwo = [
+    { text: "Focused On Meaningful" },
+    { br: true, className: "md:block hidden" },
+    { text: " Digital Excellence" },
   ];
 
   return (
     <section className="py-12 w-full flex flex-col items-center overflow-hidden px-6 sm:px-0">
       {/* <h2 className="text-3xl sm:text-5xl text-center mb-16">Digitals success stories</h2> */}
-      <AnimatedHeading textChunks={headingOne} className='text-center mb-4' />
-      <p class="text-center text-base sm:text-lg mb-12">Building confidence through exceptional technology experiences that inspire <br /> innovation accelerate growth with intelligent engineering excellence daily.</p>
+      <AnimatedHeading textChunks={headingTwo} className="text-center mb-4" />
+      <p class="text-center text-base font-light mb-12">
+        Delivering innovative technology solutions that strengthen business
+        performance, <br className="md:block hidden" />
+        inspire growth, and create lasting digital value consistently.
+      </p>
       {/* ----- ----- avatars ----- ----- */}
-      <div className="flex gap-5 items-center justify-center px-6 sm:px-0">
+      {/* <div className="flex gap-5 items-center justify-center px-6 sm:px-0">
         {data.map((profile, index) => {
           const isActive = current % data.length === index;
           return (
@@ -105,7 +111,7 @@ const DigitalSuccessStories = ({ data }) => {
             </button>
           );
         })}
-      </div>
+      </div> */}
 
       {/* ----- ----- cards ----- ----- */}
       <div
@@ -125,11 +131,18 @@ const DigitalSuccessStories = ({ data }) => {
           {extendedData?.map((card, index) => (
             <div
               key={index}
-              style={{ minWidth: `${dynamicCardWidth}px`, maxWidth: `${dynamicCardWidth}px` }}
+              style={{
+                minWidth: `${dynamicCardWidth}px`,
+                maxWidth: `${dynamicCardWidth}px`,
+              }}
               className={`relative p-6 sm:p-10 rounded-2xl backdrop-blur-xl transition-all duration-500 ease-out bg-[#1f2b1c] ${current === index ? "opacity-100 scale-100" : "opacity-45 scale-[0.9] blur-[2px]"}`}
             >
-              <p className="text-base sm:text-lg text-[#f5f5f5]">{card.quote}</p>
-              <div className="mt-20 text-lg sm:text-xl font-semibold">{card.name}</div>
+              <div className="mb-20 text-lg sm:text-xl font-semibold">
+                {card.name}
+              </div>
+              <p className="text-base font-light text-[#f5f5f5]">
+                {card.quote}
+              </p>
             </div>
           ))}
         </motion.div>

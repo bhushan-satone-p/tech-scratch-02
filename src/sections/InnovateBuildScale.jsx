@@ -24,7 +24,7 @@ const InnovateBuildScale = () => {
             textChunks={headingOne}
             className="font-medium mt-5 pb-3"
           />
-          <p className="text-base sm:text-lg">
+          <p className="text-base font-light">
             We deliver advanced tech solutions with flawless integration,
             empowering businesses through scalable systems and digital
             innovation that drive sustainable growth.

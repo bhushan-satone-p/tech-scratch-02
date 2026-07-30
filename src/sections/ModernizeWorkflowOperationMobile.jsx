@@ -57,7 +57,7 @@ const ModernizeWorkflowOperation = () => {
       >
         Modernize workflow <br className="md:block hidden" /> operations
       </motion.h2>
-      <p className="text-white text-base sm:text-lg lg:w-200">
+      <p className="text-white text-base font-light lg:w-200 text-center">
         Our structured workflow combines strategy, creativity, and technology to streamline execution, ensuring efficient delivery.
       </p>
       <div className="grid grid-cols-1 xs:grid-cols-2 gap-4">

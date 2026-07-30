@@ -13,8 +13,8 @@ const DigitalExcellenceCard = ({ title, desc, icon, index }) => {
       className={`flex flex-col md:flex-row items-start md:items-center gap-4 xl:gap-20 ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`}
     >
       <div className="flex-1 order-2 md:order-0">
-        <h3 className="text-lg sm:text-xl font-semibold text-white mb-6 xl:mb-14">{title}</h3>
-        <p className="text-white text-base sm:text-lg">{desc}</p>
+        <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 xl:mb-6">{title}</h3>
+        <p className="text-white text-base font-light">{desc}</p>
       </div>
 
       <motion.div whileHover={{ scale: 1.05, rotate: 2 }} className="shrink-0 order-1 md:order-0">

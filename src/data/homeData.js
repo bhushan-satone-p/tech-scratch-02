@@ -20,7 +20,7 @@ export const techPins = [
   {
     name: "css3",
     left: "4%",
-    top: "90%",
+    top: "49%",
     rodHeight: 160,
     delay: 2,
     icon: "css-pin-icon",
@@ -29,7 +29,7 @@ export const techPins = [
   {
     name: "javascript",
     left: "18%",
-    top: "66%",
+    top: "38%",
     rodHeight: 160,
     delay: 2,
     icon: "js-pin-icon",
@@ -38,7 +38,7 @@ export const techPins = [
   {
     name: "html5",
     left: "26%",
-    top: "94%",
+    top: "59%",
     rodHeight: 160,
     delay: 2,
     icon: "html-pin-icon",
@@ -47,7 +47,7 @@ export const techPins = [
   {
     name: "python",
     left: "74%",
-    top: "94%",
+    top: "59%",
     rodHeight: 160,
     delay: 2,
     icon: "python-pin-icon",
@@ -56,7 +56,7 @@ export const techPins = [
   {
     name: "react",
     left: "84%",
-    top: "66%",
+    top: "38%",
     rodHeight: 160,
     delay: 2,
     icon: "react-pin-icon",
@@ -65,7 +65,7 @@ export const techPins = [
   {
     name: "nodejs",
     right: "-1%",
-    top: "90%",
+    top: "50%",
     rodHeight: 160,
     delay: 2,
     icon: "nodejs-pin-icon",

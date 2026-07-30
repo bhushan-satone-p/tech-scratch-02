@@ -64,7 +64,7 @@ const TimelineItem = ({ data, item, index, springValue }) => {
           <img src={`./images/svg/${icon}.svg`} alt={title} className="w-full h-full" />
         </div>
         <h3 className="text-lg sm:text-xl font-semibold mb-4">{title}</h3>
-        <p className="text-base sm:text-lg max-w-sm">{description}</p>
+        <p className="text-base font-light max-w-sm">{description}</p>
       </div>
     </div>
   );

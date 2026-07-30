@@ -8,18 +8,22 @@ const Footer = () => {
 
   return (
     <footer className="bg-(--bg-footer) ">
-      <div className="max-w-360 mx-auto grid grid-cols-1 xl:grid-cols-12 gap-20 xl:gap-28 py-20 px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+      <div className="max-w-326 mx-auto grid grid-cols-1 xl:grid-cols-12 gap-20 xl:gap-28 py-20 px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         <div className="lg:col-span-5 flex flex-col gap-4">
           <div className="flex items-center gap-2 mb-4">
             {/* ----- ----- logo ----- ----- */}
             <Link to="/">
-              <img src="./images/svg/logo.svg" alt="logo" />
+              <img
+                src="./images/logo.png"
+                alt="logo"
+                className="w-36 sm:w-48"
+              />
             </Link>
           </div>
           <h3 className="capitalize text-lg sm:text-xl font-semibold">
             technology redefining business progress
           </h3>
-          <p className="text-white text-base sm:text-lg">
+          <p className="text-white text-base font-light">
             Driving transformation through innovative technology, we deliver
             trusted digital growth solutions tailored to your unique business
             needs.
@@ -62,8 +66,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className='h-px w-full bg-gray-100'></div>
-      <p className="text-center my-4 lg:my-5">
+      <div className="h-px w-full bg-gray-100"></div>
+      <p className="text-center py-4">
         Copyrights ©{currentYear}. ( Company Name ). All rights reserved.
       </p>
     </footer>

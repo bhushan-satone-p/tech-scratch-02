@@ -12,7 +12,7 @@ const FeatureCard = ({ feature }) => {
       <div className="p-10">
         <img src={`./images/svg/${icon}.svg`} alt={icon} />
         <h4 className="text-lg sm:text-xl font-semibold mb-3 mt-14 sm:mt-18">{title}</h4>
-        <p className="text-white text-base sm:text-lg">{description}</p>
+        <p className="text-white text-base font-light">{description}</p>
       </div>
     </div>
   );
