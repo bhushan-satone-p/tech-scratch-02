@@ -5,10 +5,15 @@ const DigitalExcellence = ({ data }) => {
   return (
       <section className="max-w-326 mx-auto py-12 min-h-screen relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         <div className="min-h-screen">
+          <img
+            src="./images/digital-excellence-bg.png"
+            alt="digital-excellence-bg"
+            className="absolute top-1/2 left-1/2 -translate-1/2  2xl:top-1/2 2xl:-translate-y-1/2 w-full h-full"
+          />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-24 items-stretch">
-            <div className='relative'>
+            <div className='relative h-auto'>
               {/* ----- ----- left side ----- ----- */}
-              <div className="lg:sticky lg:top-1/2 flex justify-center flex-col z-10">
+              <div className="lg:sticky lg:top-1/2 flex justify-center items-center flex-col z-10">
                 <motion.h2
                   className="text-3xl sm:text-5xl mb-6"
                   initial={{ opacity: 0, y: 40 }}
@@ -28,11 +33,6 @@ const DigitalExcellence = ({ data }) => {
               </div>
             </div>
 
-            <img
-              src="./images/digital-excellence-bg.png"
-              alt="digital-excellence-bg"
-              className="absolute top-1/2 left-1/2 -translate-1/2  2xl:top-1/2 2xl:-translate-y-1/2 w-full h-full"
-            />
 
             {/* ----- ----- right side ----- ----- */}
             <div className="mt-8 lg:mt-0 space-y-8 relative z-10">

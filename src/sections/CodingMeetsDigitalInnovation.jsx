@@ -1,62 +1,108 @@
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import DynamicInteractiveIcon from "../components/DynamicInteractiveIcon";
-import { motion, useInView } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CodingMeetsDigitalInnovation = ({ data }) => {
   const sectionRef = useRef(null);
-  // const ref = useRef(null);
-  const inView = useInView(sectionRef, { once: true });
-  // const shouldReduceMotion = useReducedMotion();
-  // const spring = { type: 'spring', stiffness: 200, damping: 22, delay: 3};
-
-  // ----- triggers when exactly 25% of the section enters the viewport
-  // const isActivated = useInView(sectionRef, { once: true });
-
-  const [isActivated, setIsActivated] = useState(false);
+  const robotRef = useRef(null);
+  const tracksRef = useRef(null);
+  const iconsContainerRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current || isActivated) return;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
 
-      // ----- get the bounding box of the section relative to the viewport
-      const rect = sectionRef.current.getBoundingClientRect();
+      // Only run desktop animation sequence on XL screens (>= 1280px)
+      mm.add("(min-width: 1280px)", () => {
+        const icons = iconsContainerRef.current?.children || [];
+        const trackImages = tracksRef.current?.children || [];
 
-      // ----- check if the top of the section has entered the viewport from the bottom
-      // ----- but ensure the user is scroll down from teh top, not jumping from the footer.
-      // ----- rect.top is the distance from the top fo the viewport to the top of the section
-      if (rect.top <= window.innerHeight * 0.75 && rect.top > 0) {
-        setIsActivated(true);
-      }
-    };
+        // 1. Initial hidden states
+        gsap.set(robotRef.current, {
+          opacity: 0,
+          y: -250,
+          scale: 0.8,
+        });
 
-    window.addEventListener("scroll", handleScroll);
-    // ----- run an initial check on mount
-    handleScroll();
+        gsap.set(trackImages, {
+          opacity: 0,
+          scale: 0.85,
+        });
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isActivated]);
+        gsap.set(icons, {
+          opacity: 0,
+          scale: 0.5,
+          y: 30,
+        });
+
+        // 2. Main ScrollTrigger Timeline
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 70%", // Triggers when top of section reaches 70% of viewport
+            toggleActions: "play none none none", // Fires once on scroll down
+          },
+        });
+
+        // Step 1: Fade and expand the background tracks
+        tl.to(trackImages, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power2.out",
+        })
+          // Step 2: Drop the robot down into position with bouncy physics
+          .to(
+            robotRef.current,
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 1.2,
+              ease: "bounce.out",
+            },
+            "-=0.4"
+          )
+          // Step 3: Pop in the dynamic interactive icons sequentially
+          .to(
+            icons,
+            {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.4,
+              ease: "back.out(1.7)",
+            },
+            "-=0.6"
+          );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert(); // Clean up triggers and listeners automatically
+  }, []);
 
   return (
     <section
       className="pt-12 xs:relative h-[74vh] xs:h-[94vh] md:h-screen flex flex-col items-center max-w-326 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0"
       ref={sectionRef}
     >
+      {/* Title section */}
       <div className="text-center mb-6">
-        <motion.h2
-          className="text-3xl sm:text-5xl mb-5 lg:w-lg mx-auto"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: "easeOut" }}
-        >
+        <h2 className="text-3xl sm:text-5xl mb-5 lg:w-lg mx-auto font-semibold">
           Coding meets digital innovation
-        </motion.h2>
+        </h2>
         <p className="text-white lg:w-160 mx-auto text-base font-light">
           Elevate your projects with streamlined code. Crafting efficient
           solutions for cutting-edge platforms.
         </p>
       </div>
 
+      {/* Mobile view fallback */}
       <div className="xl:hidden block mt-12">
         <img
           src="./images/coding-meets-digital-innovation-mobile.png"
@@ -64,10 +110,14 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
         />
       </div>
 
-      {/* ----- ----- main studio scene container ----- ----- */}
+      {/* ----- Main studio scene container ----- */}
       <div className="relative w-full z-20 h-96 xs:h-[80vh] max-w-360 mx-auto xl:block hidden">
-        {/* ----- transparent background ellipse tracks ----- */}
-        <div className="absolute inset-0 flex items-center justify-center">
+        
+        {/* ----- Background Ellipse Tracks ----- */}
+        <div
+          ref={tracksRef}
+          className="absolute inset-0 flex items-center justify-center"
+        >
           <img
             src="./images/inner-ellipse.png"
             alt="inner-ellipse"
@@ -85,26 +135,26 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
           />
         </div>
 
-        {/* ----- ----- dynamic interactive icon array ----- ----- */}
-        {data?.map((pin, idx) => {
-          const isLast = idx === data.length - 1;
+        {/* ----- Dynamic Interactive Icons Array ----- */}
+        <div ref={iconsContainerRef}>
+          {data?.map((pin, idx) => {
+            const isLast = idx === data.length - 1;
 
-          return (
-            <DynamicInteractiveIcon
-              isActivated={inView}
-              isLast={isLast}
-              pin={pin}
-              key={idx}
-            />
-          );
-        })}
+            return (
+              <DynamicInteractiveIcon
+                isActivated={true}
+                isLast={isLast}
+                pin={pin}
+                key={idx}
+              />
+            );
+          })}
+        </div>
 
-        {/* ----- ----- center robo ----- ----- */}
-        <motion.div
-          className="absolute inset-0 left-1/2 top-36 xs:top-60 md:top-48 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 pointer-event-none"
-          initial={{ opacity: 0, y: -380 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ type: "spring", stiffness: 15, damping: 10, delay: 2 }}
+        {/* ----- Center Robot ----- */}
+        <div
+          ref={robotRef}
+          className="absolute inset-0 left-1/2 top-36 xs:top-60 md:top-48 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 pointer-events-none"
         >
           <video
             autoPlay
@@ -116,7 +166,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
             <source src="./videos/robot.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

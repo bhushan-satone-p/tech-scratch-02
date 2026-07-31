@@ -71,7 +71,7 @@ const InnovationHub = () => {
     <section className="max-w-326 py-12 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="text-center mb-12 xl:mb-20">
         <motion.h2
-          className="text-3xl sm:text-5xl font-semibold mb-4"
+          className="text-3xl sm:text-5xl mb-4"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
