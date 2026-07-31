@@ -21,7 +21,7 @@ const TechEmpowerment = ({ data }) => {
           viewport={{ once: true }}
           transition={{ duration: 1.4, ease: "easeOut" }}
         >
-          Tech empowerment
+          Tech Empowerment
         </motion.h2>
         <p className="text-white text-base font-light">
           Drive innovation and digital transformation with advanced technology <br className='lg:block hidden' /> 

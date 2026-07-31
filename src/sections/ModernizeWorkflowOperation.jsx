@@ -101,7 +101,7 @@ const ModernizeWorkflowOperation = () => {
             viewport={{ once: true }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            Modernize workflow <br /> operations
+            Modernize Workflow <br /> Operations
           </motion.h2>
           <p className="text-white text-base font-light text-center mb-28">
             Our structured workflow combines strategy, creativity, and

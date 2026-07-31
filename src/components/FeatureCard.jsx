@@ -9,9 +9,9 @@ const FeatureCard = ({ feature }) => {
           className="rounded-xl"
         />
       </div>
-      <div className="p-10">
+      <div className="p-6">
         <img src={`./images/svg/${icon}.svg`} alt={icon} />
-        <h4 className="text-lg sm:text-xl font-semibold mb-3 mt-14 sm:mt-18">{title}</h4>
+        <h4 className="text-lg sm:text-xl font-semibold mb-3 mt-8 sm:mt-12">{title}</h4>
         <p className="text-white text-base font-light">{description}</p>
       </div>
     </div>

@@ -68,7 +68,7 @@ const InnovationHub = () => {
   }, []);
 
   return (
-    <section className="max-w-326 py-12 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+    <section className="max-w-326 py-12 pb-18 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="text-center mb-12 xl:mb-20">
         <motion.h2
           className="text-3xl sm:text-5xl mb-4"
@@ -77,7 +77,7 @@ const InnovationHub = () => {
           viewport={{ once: true }}
           transition={{ duration: 1.4, ease: "easeOut" }}
         >
-          Innovation hub
+          Innovation Hub
         </motion.h2>
         <p className="text-base font-light text-white">
           Our team delivers smart technology strategies and solutions,

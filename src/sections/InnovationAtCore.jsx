@@ -35,7 +35,7 @@ const InnovationAtCore = () => {
               viewport={{ once: true }}
               transition={{ duration: 1.4, ease: "easeOut" }}
             >
-              Where innovation meets business growth
+              Where Innovation Meets Business Growth
             </motion.h2>
             <p className="text-white text-base font-light mb-4">
               Empowering organizations with robust tools, we drive progress

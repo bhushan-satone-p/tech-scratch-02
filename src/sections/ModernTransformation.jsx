@@ -377,7 +377,7 @@ const ModernTransformation = ({ data }) => {
             if (a >= 180 && a < 270)
               alignmentClass = "-translate-x-[105%] -translate-y-2/4";
             if (a >= 270 && a <= 360)
-              alignmentClass = "-translate-x-[105%] -translate-y-1/4";
+              alignmentClass = "-translate-x-[120%] -translate-y-1/4";
 
             return (
               <div

@@ -19,7 +19,7 @@ const TechnologyLeadingChange = ({ data }) => {
     restDelta: 0.001,
   });
 
-  const headingTwo = [{ text: "Technology leading change" }];
+  const headingTwo = [{ text: "Technology Leading Change" }];
 
   return (
     <section className="max-w-326 px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 mx-auto py-12">
@@ -29,11 +29,11 @@ const TechnologyLeadingChange = ({ data }) => {
         </h2> */}
         <AnimatedHeading
           textChunks={headingTwo}
-          className="text-center mb-2.5"
+          className="text-center mb-4"
         />
         <p className="text-center text-base font-light mb-12">
           Delivering technical services that optimize digital workflows, foster{" "}
-          <br /> innovation, and achieve sustainable business growth
+          <br className='md:block hidden' /> innovation, and achieve sustainable business growth
         </p>
 
         {/* ----- ----- timeline ----- ----- */}

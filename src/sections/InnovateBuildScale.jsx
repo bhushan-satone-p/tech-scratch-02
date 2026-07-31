@@ -3,7 +3,7 @@ import AnimatedHeading from "../components/AnimatedHeading";
 
 const InnovateBuildScale = () => {
   const headingOne = [
-    { text: "Digital futures begin with intelligent innovation" },
+    { text: "Digital Futures Begin With Intelligent Innovation" },
   ];
 
   return (
@@ -43,7 +43,7 @@ const InnovateBuildScale = () => {
             </div>
             <div className="absolute z-20 left-1/2 -translate-x-1/5">
               <motion.img
-                src="./images/svg/digital-features.svg"
+                src="./images/digital-features.png"
                 alt="digital-features"
                 className="w-[80%] origin-center" // ----- ensures it flips cleanly around its center axis
                 // ----- 180 degrees means it starts completely turned around backwards

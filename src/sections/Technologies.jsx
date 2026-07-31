@@ -20,13 +20,13 @@ const Technologies = ({ data }) => {
   const activeTech = data[activeIndex];
 
   const headingTwo = [
-    { text: "Unified tools empowering" },
+    { text: "Unified Tools Empowering" },
     { br: true, className: "md:block hidden" },
-    { text: "smart platforms" },
+    { text: "Smart Platforms" },
   ];
 
   return (
-    <section className="max-w-360 py-12 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+    <section className="max-w-326 py-12 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="flex items-center justify-center relative lg:h-screen">
         <div ref={sceneRef} className="relative w-full">
           {/* ----- ----- center content ----- ----- */}

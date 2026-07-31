@@ -1,6 +1,6 @@
 const PrivacyPolicy = () => {
   return (
-    <article className="py-12 max-w-360 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 text-(--policies-text)">
+    <article className="py-12 max-w-326 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0 text-(--policies-text)">
       <h1 className="text-3xl sm:text-5xl sm:leading-16 mb-14 text-white">
         Your Privacy Matters. Here's <br /> How We Protect It.
       </h1>

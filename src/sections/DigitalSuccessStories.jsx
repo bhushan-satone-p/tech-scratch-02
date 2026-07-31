@@ -137,7 +137,7 @@ const DigitalSuccessStories = ({ data }) => {
               }}
               className={`relative p-6 sm:p-10 rounded-2xl backdrop-blur-xl transition-all duration-500 ease-out bg-[#1f2b1c] ${current === index ? "opacity-100 scale-100" : "opacity-45 scale-[0.9] blur-[2px]"}`}
             >
-              <div className="mb-20 text-lg sm:text-xl font-semibold">
+              <div className="mb-12 sm:mb-16 text-lg sm:text-xl font-semibold">
                 {card.name}
               </div>
               <p className="text-base font-light text-[#f5f5f5]">

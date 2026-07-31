@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const DigitalExcellence = ({ data }) => {
   return (
-      <section className="max-w-326 mx-auto py-12 min-h-screen relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+      <section className="max-w-326 mx-auto py-12 pt-16 min-h-screen relative px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         <div className="min-h-screen">
           <img
             src="./images/digital-excellence-bg.png"
@@ -21,8 +21,8 @@ const DigitalExcellence = ({ data }) => {
                   viewport={{ once: true }}
                   transition={{ duration: 1.4, ease: "easeOut" }}
                 >
-                  Digital excellence <br className="sm:block hidden" /> engine, a
-                  cutting edge platform
+                  Digital excellence <br className="sm:block hidden" /> Engine, a
+                  Cutting Edge Platform
                 </motion.h2>
                 <p className="text-base font-light text-white mb-12">
                   Drive innovation and tech-driven transformation with advanced

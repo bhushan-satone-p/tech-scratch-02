@@ -2,25 +2,25 @@ import AnimatedHeading from "../components/AnimatedHeading";
 
 const TechMeetVision = () => {
   const headingTwo = [
-    { text: "Delivering advanced " },
+    { text: "Delivering Advanced " },
     { br: true },
-    { text: "solutions, drive intelligent " },
+    { text: "Solutions, Drive Intelligent " },
     { br: true },
-    { text: "operations" },
+    { text: "Operations" },
   ];
 
   return (
     <section className="py-12 max-w-326 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20">
         {/* ----- ----- left side ----- ----- */}
-        <div>
+        <div className='flex flex-col justify-center'>
           {/* <h1 className="text-3xl sm:text-5xl font-medium my-5">
             Delivering advanced <br /> solutions, drive intelligent <br />
             operations
           </h1> */}
           <AnimatedHeading
             textChunks={headingTwo}
-            className="font-medium my-5"
+            className="my-5"
           />
           <p className="text-base font-light">
             We enable businesses to embrace advanced tech services for complete

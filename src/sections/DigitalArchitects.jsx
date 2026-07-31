@@ -109,9 +109,9 @@ const DigitalArchitects = ({ data }) => {
   };
 
   const headingTwo = [
-    { text: "Digital architects creating " },
+    { text: "Digital Architects Creating " },
     { br: true, className: "md:block hidden" },
-    { text: "smart systems" },
+    { text: "Smart Systems" },
   ];
 
   return (

@@ -22,7 +22,7 @@ const HomeBanner = () => {
       </motion.div>
 
       <div className="sm:absolute z-20 sm:top-28 lg:top-52 2xl:top-80 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 text-center overflow-hidden w-full">
-        <h1 className="text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-[148px] xl:text-[160px] 2xl:text-[220px] mb-8 2xl:mb-16">
+        <h1 className="text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-[148px] xl:text-[160px] 2xl:text-[240px] mb-8 2xl:mb-16">
           <motion.span
             className="inline-block"
             initial={{ x: '-100vw', opacity: 0 }}

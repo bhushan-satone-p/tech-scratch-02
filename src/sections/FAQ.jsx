@@ -6,10 +6,10 @@ import AnimatedHeading from "../components/AnimatedHeading";
 const FAQ = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const headingOne = [{ text: "Frequently asked questions" }];
+  const headingOne = [{ text: "Frequently Asked Questions" }];
 
   return (
-    <section className="py-12">
+    <section className="py-14">
       <div className="max-w-326 mx-auto items-center px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         {/* <h1 className="text-center text-5xl mb-7">
           Frequently asked questions

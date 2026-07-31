@@ -29,9 +29,9 @@ const InnovationFueling = ({ data }) => {
   });
 
   const headingTwo = [
-    { text: "Innovation fueling growth with" },
+    { text: "Innovation Fueling Growth With" },
     { br: true, className: "md:block hidden" },
-    { text: "digital systems" },
+    { text: "Digital Systems" },
   ];
 
   return (
