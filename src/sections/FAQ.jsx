@@ -15,7 +15,7 @@ const FAQ = () => {
           Frequently asked questions
         </h1> */}
         <AnimatedHeading textChunks={headingOne} className="text-center mb-7" />
-        <p class="mb-6 text-base sm:text-lg text-center">Quick answers to frequently asked questions to help you get started with ease.</p>
+        <p className="mb-6 text-base sm:text-lg text-center">Quick answers to frequently asked questions to help you get started with ease.</p>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
           {/* ----- ----- Left Side (Questions List) ----- ----- */}
           <div className="flex flex-col gap-3">

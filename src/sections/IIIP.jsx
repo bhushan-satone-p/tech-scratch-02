@@ -18,7 +18,7 @@ const IIIP = ({ data }) => {
           textChunks={headingTwo}
           className="leading-10 sm:leading-14 text-center"
         />
-        <p class="text-base font-light my-8 text-center">We combine innovation, expertise, as well as reliability to deliver <br /> impactful solutions that support growth and success.</p>
+        <p className="text-base font-light my-8 text-center">We combine innovation, expertise, as well as reliability to deliver <br /> impactful solutions that support growth and success.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {data?.map((feature, index) => (
             <FeatureCard key={index} feature={feature} />

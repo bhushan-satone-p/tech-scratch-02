@@ -16,7 +16,8 @@ const Footer = () => {
               <img
                 src="./images/logo.png"
                 alt="logo"
-                className="w-36 sm:w-48"
+                className="w-36 sm:w-48 h-14"
+                loading='lazy'
               />
             </Link>
           </div>

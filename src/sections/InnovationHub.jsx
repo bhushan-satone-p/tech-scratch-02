@@ -22,12 +22,12 @@ const InnovationHub = () => {
           scale: 0.8,
         });
 
-         gsap.set(cards[1], { xPercent: 30 });
-      gsap.set(cards[2], { xPercent: -30 });
+        gsap.set(cards[1], { xPercent: 30 });
+        gsap.set(cards[2], { xPercent: -30 });
 
-      // Outer cards start further out and faded
-      gsap.set(cards[0], { opacity: 0, xPercent: 50 });
-      gsap.set(cards[3], { opacity: 0, xPercent: -50 });
+        // Outer cards start further out and faded
+        gsap.set(cards[0], { opacity: 0, xPercent: 50 });
+        gsap.set(cards[3], { opacity: 0, xPercent: -50 });
 
         // Build timeline
         const tl = gsap.timeline({
@@ -39,28 +39,28 @@ const InnovationHub = () => {
         });
 
         // Middle cards animate out from center
-         tl.to([cards[1], cards[2]], {
-        opacity: 1,
-        xPercent: 0,
-        y: 0,
-        scale: 1,
-        duration: 0.8,
-        ease: "back.out(1.2)", // Subtle overshoot for an organic spread effect
-        // stagger: 0.1,
-      })
-        // Step 2: Outer cards (1 and 4) enter into their positions
-        .to(
-          [cards[0], cards[3]],
-          {
-            opacity: 1,
-            xPercent: 0,
-            y: 0,
-            duration: 0.6,
-            ease: "power3.out",
-            // stagger: 0.2,
-          }
-          // "-=0.3", // Slight overlap with middle card animation
-        );
+        tl.to([cards[1], cards[2]], {
+          opacity: 1,
+          xPercent: 0,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          ease: "back.out(1.2)", // Subtle overshoot for an organic spread effect
+          // stagger: 0.1,
+        })
+          // Step 2: Outer cards (1 and 4) enter into their positions
+          .to(
+            [cards[0], cards[3]],
+            {
+              opacity: 1,
+              xPercent: 0,
+              y: 0,
+              duration: 0.6,
+              ease: "power3.out",
+              // stagger: 0.2,
+            },
+            "-=0.3", // Slight overlap with middle card animation
+          );
       });
     }, containerRef);
 
@@ -68,7 +68,7 @@ const InnovationHub = () => {
   }, []);
 
   return (
-    <section className="max-w-360 py-12 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+    <section className="max-w-326 py-12 mx-auto px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
       <div className="text-center mb-12 xl:mb-20">
         <motion.h2
           className="text-3xl sm:text-5xl font-semibold mb-4"
@@ -95,11 +95,11 @@ const InnovationHub = () => {
             <span>24/7</span>
           </div>
           <div className="absolute bottom-0">
-          <img
-            src="./images/svg/expert-developers-bg.svg"
-            alt="expert-developers-bg"
-          />
-        </div>
+            <img
+              src="./images/svg/expert-developers-bg.svg"
+              alt="expert-developers-bg"
+            />
+          </div>
         </div>
         <CounterCard title="Projects Delivered" endValue={20} unit="+" />
         <CounterCard title="Innovations" endValue={100} unit="%" />

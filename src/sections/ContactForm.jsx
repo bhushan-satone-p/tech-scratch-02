@@ -70,7 +70,7 @@ const ContactForm = () => {
             </span>
             {/* <h1 className="text-5xl mt-4">Get in Touch</h1> */}
             <AnimatedHeading textChunks={headingOne} className="mt-4" />
-            <p class="text-base font-light">
+            <p className="text-base font-light">
               Have questions? Contact us — we’re here to help!
             </p>
           </div>

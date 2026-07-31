@@ -86,7 +86,7 @@ const DigitalSuccessStories = ({ data }) => {
     <section className="py-12 w-full flex flex-col items-center overflow-hidden px-6 sm:px-0">
       {/* <h2 className="text-3xl sm:text-5xl text-center mb-16">Digitals success stories</h2> */}
       <AnimatedHeading textChunks={headingTwo} className="text-center mb-4" />
-      <p class="text-center text-base font-light mb-12">
+      <p className="text-center text-base font-light mb-12">
         Delivering innovative technology solutions that strengthen business
         performance, <br className="md:block hidden" />
         inspire growth, and create lasting digital value consistently.

@@ -11,10 +11,10 @@ const Header = () => {
   return (
     <>
       <nav className="sticky! top-3! z-50 px-6 xs:px-12 sm:px-16 ">
-        <div className="max-w-326 mx-auto flex justify-between items-center lg: rounded-full lg:shadow-md lg:bg-black/20 backdrop-blur-3xl py-2 px-6 xs:px-12 sm:px-16 lg:px-18 main-bg">
+        <div className="max-w-326 mx-auto flex justify-between items-center rounded-full bg-black/2 backdrop-blur-3xl border border-white/20 shadow-[0_4px_30px_rgba(0,0,0,0.5),0_0_15px_rgba(181,242,56,0.15)] py-2.5 px-6 xs:px-12 sm:px-16 lg:px-18 transition-all duration-300 hover:border-(--primary-color)/30 hover:shadow-[0_4px_30px_rgba(0,0,0,0.7),0_0_25px_rgba(181,242,56,0.25)]">
           {/* ----- ----- logo ----- ----- */}
           <Link to="/" className="flex items-center gap-2">
-            <img src="./images/logo.png" alt="logo" className="w-34 sm:w-42" />
+            <img src="./images/logo.png" alt="logo" className="w-34 sm:w-42 h-12" />
           </Link>
 
           {/* ----- ----- desktop navigation ----- ----- */}
