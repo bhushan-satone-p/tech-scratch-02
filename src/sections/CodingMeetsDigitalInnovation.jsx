@@ -75,7 +75,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
               scale: 1,
               y: 0,
               duration: 0.6,
-              stagger: 0.4,
+              stagger: 0.2,
               ease: "back.out(1.7)",
             },
             "-=0.6"
@@ -93,7 +93,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
     >
       {/* Title section */}
       <div className="text-center mb-6">
-        <h2 className="text-3xl sm:text-5xl mb-5 lg:w-lg mx-auto font-semibold">
+        <h2 className="text-3xl sm:text-5xl mb-5 lg:w-lg mx-auto">
           Coding meets digital innovation
         </h2>
         <p className="text-white lg:w-160 mx-auto text-base font-light">

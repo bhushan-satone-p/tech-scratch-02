@@ -14,7 +14,7 @@ const InnovateBuildScale = () => {
         className="absolute -top-28 w-full h-full"
       />
 
-      <div className="py-12 max-w-360 mx-auto flex flex-col lg:flex-row gap-12 lg:relative -xs:h-[98vh] sm:h-[92vh] md:h-screen lg:h-[84vh] xl:h-screen px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
+      <div className="py-12 max-w-326 mx-auto flex flex-col lg:flex-row gap-12 lg:relative -xs:h-[98vh] sm:h-[92vh] md:h-screen lg:h-[84vh] xl:h-screen px-6 xs:px-12 sm:px-16 lg:px-18 2xl:px-0">
         {/* ----- left column visuals ----- */}
         <div className="lg:w-[36%] z-40 relative lg:top-36">
           {/* <h1 className="text-3xl sm:text-5xl font-medium mt-5 pb-3 leading-tight">
@@ -22,7 +22,7 @@ const InnovateBuildScale = () => {
           </h1> */}
           <AnimatedHeading
             textChunks={headingOne}
-            className="font-medium mt-5 pb-3"
+            className="mt-5 pb-3"
           />
           <p className="text-base font-light">
             We deliver advanced tech solutions with flawless integration,

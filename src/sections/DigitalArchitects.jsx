@@ -66,7 +66,7 @@ const DigitalArchitects = ({ data }) => {
             opacity: 1,
             // duration: 1,
             ease: "power3.out",
-            stagger: 0.16, // Stagger cards timing sequence
+            stagger: 0.2, // Stagger cards timing sequence
             scrollTrigger: {
               trigger: gridContainerRef.current,
               start: "top 50%",
