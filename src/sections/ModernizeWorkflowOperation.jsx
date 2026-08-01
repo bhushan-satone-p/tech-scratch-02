@@ -54,10 +54,10 @@ const ModernizeWorkflowOperation = () => {
   ];
 
   const arrowsData = [
-    { posClass: "top-[16%] left-[16%]" },
-    { posClass: "top-[32%] left-[30%]" },
-    { posClass: "top-[48%] left-[44%]" },
-    { posClass: "top-[68%] left-[44%]" },
+    { posClass: "lg:top-[20%] lg:left-[16%] xl:top-[24%] xl:left-[16%] 2xl:top-[18%] 2xl:left-[16%]" },
+    { posClass: "lg:top-[35%] lg:left-[30%] xl:top-[36%] xl:left-[30%] 2xl:top-[34%] 2xl:left-[30%]" },
+    { posClass: "lg:top-[52%] lg:left-[44%] xl:top-[50%] xl:left-[44%] 2xl:top-[50%] 2xl:left-[44%]" },
+    { posClass: "lg:top-[72%] lg:left-[44%] xl:top-[70%] xl:left-[44%] 2xl:top-[70%] 2xl:left-[44%]" },
   ];
 
   // ----- monitor the scroll layout progression using framer motion hooks
@@ -84,7 +84,7 @@ const ModernizeWorkflowOperation = () => {
           <img
             src="./images/modernize-bg.png"
             alt=""
-            className="absolute inset-0 w-full h-full object-cover opacity-60"
+            className="absolute inset-0 w-full h-full object-cover opacity-30"
           />
           <img
             src="./images/modernize-bg-bg.png"
@@ -107,7 +107,7 @@ const ModernizeWorkflowOperation = () => {
             Our structured workflow combines strategy, creativity, and
             technology to streamline execution,<br className='md:block hidden' /> ensuring efficient delivery.
           </p>
-          <div className="relative w-full h-full mx-auto max-w-400 left-[16%]">
+          <div className="relative w-full h-screen mx-auto max-w-400 left-[16%]">
             {/* ----- render steps ----- */}
             {stepData.map((step, idx) => {
               const { label, posClass, icon } = step;
@@ -131,7 +131,7 @@ const ModernizeWorkflowOperation = () => {
                 >
                   {/* ----- isometric box container ----- */}
                   <div className="relative h-32 w-32">
-                    <h4 className="text-xl font-medium text-center mb-4">
+                    <h4 className="text-lg font-medium text-center mb-4 p-2">
                       {label}
                     </h4>
                     <div className="relative">

@@ -65,7 +65,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
               duration: 1.2,
               ease: "bounce.out",
             },
-            "-=0.4",
+            "-=0.4"
           )
           // Step 3: Pop in the dynamic interactive icons sequentially
           .to(
@@ -78,7 +78,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
               stagger: 0.2,
               ease: "back.out(1.7)",
             },
-            "-=0.6",
+            "-=0.6"
           );
       });
     }, sectionRef);
@@ -94,7 +94,7 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
       {/* Title section */}
       <div className="text-center mb-6">
         <h2 className="text-3xl sm:text-5xl mb-5 lg:w-lg mx-auto">
-          Coding Meets Digital nnovation
+          Coding Meets Digital Innovation
         </h2>
         <p className="text-white lg:w-160 mx-auto text-base font-light">
           Elevate your projects with streamlined code. Crafting efficient
@@ -111,7 +111,8 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
       </div>
 
       {/* ----- Main studio scene container ----- */}
-      <div className="relative w-full z-20 h-96 xs:h-[80vh] max-w-326 mx-auto xl:block hidden">
+      <div className="relative w-full z-20 h-96 xs:h-[80vh] max-w-326 mx-auto xl:block hidden 2xl:scale-100 xl:scale-75">
+        
         {/* ----- Background Ellipse Tracks ----- */}
         <div
           ref={tracksRef}
@@ -153,17 +154,15 @@ const CodingMeetsDigitalInnovation = ({ data }) => {
         {/* ----- Center Robot ----- */}
         <div
           ref={robotRef}
-          className="absolute inset-0 flex items-center justify-center left-1/2 -top-58 z-10 pointer-events-none will-change-transform"
+          className="absolute left-1/2 top-36 xs:top-60 md:top-48 xl:top-28 2xl:top-48 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 pointer-events-none"
         >
-          {/* Match the robot video width to the inner/middle ellipse ratio (e.g. 40%-50%) */}
           <video
             autoPlay
             muted
             loop
             playsInline
-            className="w-[45%] max-w-102 object-contain"
+            className="w-full sm:w-[84%] md:w-[78%] lg:w-[64%] xl:w-[58%]  object-cover"
           >
-            <source src="./videos/robot.webm" type="video/webm" />
             <source src="./videos/robot.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
