@@ -9,6 +9,8 @@ import InnovationAtCore from '../sections/InnovationAtCore';
 import ModernizeWorkflowOperation from '../sections/ModernizeWorkflowOperation';
 import ModernizeWorkflowOperationMobile from "../sections/ModernizeWorkflowOperationMobile";
 // import RoughTwo from './RoughTwo';
+import CodingMeetsDigitalInnovationDummy from '../sections/CodingMeetsDigitalInnovationDummy';
+import CodingMeetsDigitalInnovationNew from '../sections/CodingMeetsDigitalInnovationNew';
 
 const Home = () => {
   return (
@@ -40,6 +42,8 @@ const Home = () => {
         <ModernizeWorkflowOperationMobile />
       </div>
       <CodingMeetsDigitalInnovation data={techPins} />
+      <CodingMeetsDigitalInnovationDummy />
+      <CodingMeetsDigitalInnovationNew />
     </>
   );
 };

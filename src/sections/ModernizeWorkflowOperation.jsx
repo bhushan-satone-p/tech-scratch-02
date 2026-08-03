@@ -107,7 +107,7 @@ const ModernizeWorkflowOperation = () => {
             Our structured workflow combines strategy, creativity, and
             technology to streamline execution,<br className='md:block hidden' /> ensuring efficient delivery.
           </p>
-          <div className="relative w-full h-screen mx-auto max-w-400 left-[16%]">
+          <div className="relative w-full h-screen mx-auto max-w-400 left-[16%] xl:scale-75 2xl:scale-100">
             {/* ----- render steps ----- */}
             {stepData.map((step, idx) => {
               const { label, posClass, icon } = step;

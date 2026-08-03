@@ -19,7 +19,7 @@ const ContactForm = () => {
       .min(2, "Please enter at least 2 characters")
       .max(50, "Too Long!")
       .matches(/^[^0-9]*$/, "Numbers are not allowed in the name")
-      .matches(/^[a-zA-Z]+$/, "Only alphabetic characters are allowed")
+      // .matches(/^[a-zA-Z]+$/, "Only alphabetic characters are allowed")
       .required("This Full Name field is required"),
     emailId: Yup.string()
       .email("Invalid email format")
@@ -51,7 +51,7 @@ const ContactForm = () => {
         </p>
       ),
       icon: "success",
-      confirmButtonText: "Awesome",
+      confirmButtonText: "Ok",
       confirmButtonColor: "#d9ed92",
       background: "#1c1c1c", 
       color: "#000", // --- --- --- Keeps body text readable

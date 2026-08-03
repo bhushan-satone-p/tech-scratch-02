@@ -6,7 +6,7 @@ const DigitalExcellenceCard = ({ title, desc, icon, index }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: isEven ? -200 : 200 }}
+      initial={{ opacity: 0, x: isEven ? -100 : 100 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 2, delay: index * 0.1 }}
