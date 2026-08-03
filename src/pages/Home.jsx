@@ -42,7 +42,7 @@ const Home = () => {
         <ModernizeWorkflowOperationMobile />
       </div>
       <CodingMeetsDigitalInnovation data={techPins} />
-      <CodingMeetsDigitalInnovationDummy />
+      {/* <CodingMeetsDigitalInnovationDummy /> */}
       <CodingMeetsDigitalInnovationNew />
     </>
   );
