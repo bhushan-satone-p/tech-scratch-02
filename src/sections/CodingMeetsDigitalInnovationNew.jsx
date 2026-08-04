@@ -89,7 +89,7 @@ const CodingMeetsDigitalInnovationNew = ({ data }) => {
 
   return (
     <section
-      className="relative w-full min-h-screen text-white flex flex-col items-center overflow-hidden px-6 xs:px-12 lg:px-18 2xl:px-0 max-w-326 mx-auto"
+      className="relative w-full min-h-screen text-white flex flex-col items-center overflow-hidden py-12 px-6 xs:px-12 lg:px-18 2xl:px-0 max-w-326 mx-auto"
       ref={sectionRef}
     >
       {/* --- --- --- header text section --- --- --- */}

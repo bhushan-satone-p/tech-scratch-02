@@ -96,7 +96,7 @@ const ModernizeWorkflowOperation = () => {
           />
         </div>
 
-        <div className="max-w-326 mx-auto h-full w-full  px-4 relative z-10">
+        <div className="max-w-326 mx-auto h-[120vh] w-full px-4 relative z-10">
           
           {/* ----- Header Section (Reduced Margins) ----- */}
           <div className="flex flex-col items-center text-center shrink-0">
@@ -116,10 +116,9 @@ const ModernizeWorkflowOperation = () => {
             </p>
           </div>
 
-          {/* ----- Diagram Canvas Container (Fixed Max Height + Dynamic Scale) ----- */}
-          <div className="relative flex flex-col items-center justify-between w-full max-w-5xl h-[400px] sm:h-[540px] lg:h-[620px] mx-auto scale-75 sm:scale-85 lg:scale-90 xl:scale-100 origin-top transition-transform">
+          <div className="relative flex flex-col items-center justify-between w-full max-w-5xl h-106 sm:h-140 lg:h-170 mx-auto scale-75 sm:scale-85 lg:scale-90 xl:scale-100 origin-top transition-transform">
             
-            {/* ----- render steps ----- */}
+            {/* --- --- --- render steps --- --- --- */}
             {stepData.map((step, idx) => {
               const { label, posClass, icon } = step;
               const isActive = activeIdx === idx;
@@ -158,7 +157,7 @@ const ModernizeWorkflowOperation = () => {
               );
             })}
 
-            {/* ----- render arrow connectors ----- */}
+            {/* --- --- --- render arrow connectors --- --- --- */}
             {arrowsData?.map((arrow, idx) => {
               const sequenceIdx = idx * 2 + 1;
               const isVisible = visibleCount >= sequenceIdx + 1;
