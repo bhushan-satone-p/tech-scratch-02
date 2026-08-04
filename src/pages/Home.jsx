@@ -5,11 +5,15 @@ import Seo from "../components/Seo";
 import HomeBanner from "../sections/HomeBanner";
 import CodingMeetsDigitalInnovation from "../sections/CodingMeetsDigitalInnovation";
 import TechEmpowerment from "../sections/TechEmpowerment";
+import TechEmpowermentDummy from '../sections/TechEmpowermentDummy';
+import TechEmpowermentNew from '../sections/TechEmpowermentNew';
 import InnovationAtCore from '../sections/InnovationAtCore';
 import ModernizeWorkflowOperation from '../sections/ModernizeWorkflowOperation';
 import ModernizeWorkflowOperationMobile from "../sections/ModernizeWorkflowOperationMobile";
+import ModernizeWorkFlowOperationDummy from '../sections/ModernizeWorkFlowOperationDummy';
 // import RoughTwo from './RoughTwo';
 import CodingMeetsDigitalInnovationDummy from '../sections/CodingMeetsDigitalInnovationDummy';
+import ModernizeWorkFlowOperationNew from '../sections/ModernizeWorkFlowOperationNew';
 import CodingMeetsDigitalInnovationNew from '../sections/CodingMeetsDigitalInnovationNew';
 
 const Home = () => {
@@ -34,16 +38,20 @@ const Home = () => {
       {/* <RoughTwo /> */}
       <InnovationHub />
       <DigitalExcellence data={digitalExcellence} />
-      <TechEmpowerment data={services} />
+      {/* <TechEmpowerment data={services} /> */}
+      {/* <TechEmpowermentDummy /> */}
+      <TechEmpowermentNew data={services} />
       <div className='lg:block hidden'>
         <ModernizeWorkflowOperation />
       </div>
       <div className='lg:hidden block'>
         <ModernizeWorkflowOperationMobile />
       </div>
-      <CodingMeetsDigitalInnovation data={techPins} />
+      {/* <ModernizeWorkFlowOperationDummy /> */}
+      {/* <ModernizeWorkFlowOperationNew /> */}
+      {/* <CodingMeetsDigitalInnovation data={techPins} /> */}
       {/* <CodingMeetsDigitalInnovationDummy /> */}
-      <CodingMeetsDigitalInnovationNew />
+      <CodingMeetsDigitalInnovationNew data={techPins} />
     </>
   );
 };

@@ -2,8 +2,11 @@ import { motion } from "framer-motion";
 
 const Arcs = () => {
   const arcs = [
-    { d: "M 120 640 A 420 420 0 0 1 940 640", length: 1450, delay: 2 },
-    { d: "M 10 620 A 520 520 0 0 1 1030 620", length: 1750, delay: 2 },
+    // --- --- --- inner arc (radius: 420)
+    { d: "M 120 640 A 420 420 0 0 1 940 640", length: 1450, delay: 0.6 },
+
+    // --- --- --- outer arc (radius: 545 — 125px spacing)
+    { d: "M -5 640 A 545 545 0 0 1 1065 640", length: 1870, delay: 0.8 },
   ];
 
   return (
@@ -26,7 +29,7 @@ const Arcs = () => {
       </defs>
       {arcs.map((arc, idx) => (
         <motion.path
-          className='absolute'
+          className="absolute"
           key={idx}
           d={arc.d}
           fill="none"

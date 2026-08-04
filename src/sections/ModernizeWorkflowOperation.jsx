@@ -12,53 +12,55 @@ import DesignSvg from "../components/DesignSvg";
 import DevelopmentSvg from "../components/DevelopmentSvg";
 import SupportAndMaintenanceSvg from "../components/SupportAndMaintenanceSvg";
 
+// Moved outside to ensure consistent scope access
+const ImageComponents = {
+  RequirementGatheringSvg: RequirementGatheringSvg,
+  PrototypingSvg: PrototypingSvg,
+  DesignSvg: DesignSvg,
+  DevelopmentSvg: DevelopmentSvg,
+  SupportAndMaintenanceSvg: SupportAndMaintenanceSvg,
+};
+
+// Adjusted top values to fit within bounded height
+const stepData = [
+  {
+    icon: "RequirementGatheringSvg",
+    label: "Requirement Gathering",
+    posClass: "top-[0%] left-[2%]",
+  },
+  {
+    icon: "PrototypingSvg",
+    label: "Prototyping",
+    posClass: "top-[20%] left-[25%]",
+  },
+  {
+    icon: "DesignSvg",
+    label: "Design",
+    posClass: "top-[40%] left-[50%]",
+  },
+  {
+    icon: "DevelopmentSvg",
+    label: "Development",
+    posClass: "top-[60%] left-[75%]",
+  },
+  {
+    icon: "SupportAndMaintenanceSvg",
+    label: "Support and Maintenance",
+    posClass: "top-[80%] left-[50%]",
+  },
+];
+
+const arrowsData = [
+  { posClass: "top-[20%] left-[20%]" },
+  { posClass: "top-[40%] left-[44%]" },
+  { posClass: "top-[60%] left-[70%]" },
+  { posClass: "top-[80%] left-[68%]" },
+];
+
 const ModernizeWorkflowOperation = () => {
   const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(null);
   const [visibleCount, setVisibleCount] = useState(0);
-
-  const ImageComponents = {
-    RequirementGatheringSvg: RequirementGatheringSvg,
-    PrototypingSvg: PrototypingSvg,
-    DesignSvg: DesignSvg,
-    DevelopmentSvg: DevelopmentSvg,
-    SupportAndMaintenanceSvg: SupportAndMaintenanceSvg,
-  };
-
-  const stepData = [
-    {
-      icon: "RequirementGatheringSvg",
-      label: "Requirement Gathering",
-      posClass: "-top-[8%] left-[4%]",
-    },
-    {
-      icon: "PrototypingSvg",
-      label: "Prototyping",
-      posClass: "top-[12%] left-[18%]",
-    },
-    {
-      icon: "DesignSvg",
-      label: "Design",
-      posClass: "top-[28%] left-[32%]",
-    },
-    {
-      icon: "DevelopmentSvg",
-      label: "Development",
-      posClass: "top-[46%] left-[46%]",
-    },
-    {
-      icon: "SupportAndMaintenanceSvg",
-      label: "Support and Maintenance",
-      posClass: "top-[60%] left-[33%]",
-    },
-  ];
-
-  const arrowsData = [
-    { posClass: "lg:top-[20%] lg:left-[16%] xl:top-[24%] xl:left-[16%] 2xl:top-[18%] 2xl:left-[16%]" },
-    { posClass: "lg:top-[35%] lg:left-[30%] xl:top-[36%] xl:left-[30%] 2xl:top-[34%] 2xl:left-[30%]" },
-    { posClass: "lg:top-[52%] lg:left-[44%] xl:top-[50%] xl:left-[44%] 2xl:top-[50%] 2xl:left-[44%]" },
-    { posClass: "lg:top-[72%] lg:left-[44%] xl:top-[70%] xl:left-[44%] 2xl:top-[70%] 2xl:left-[44%]" },
-  ];
 
   // ----- monitor the scroll layout progression using framer motion hooks
   const { scrollYProgress } = useScroll({
@@ -76,10 +78,11 @@ const ModernizeWorkflowOperation = () => {
 
   return (
     <section
-      className="mt-24 h-[300vh] relative w-full py-20"
+      className="h-[400vh] relative w-full mb-12 py-12"
       ref={containerRef}
     >
-      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+      <div className="sticky top-0 xl:h-[124vh] 2xl:h-screen w-full flex flex-col items-center justify-between py-6 lg:py-10 overflow-hidden">
+        {/* Background Images */}
         <div className="absolute inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
           <img
             src="./images/modernize-bg.png"
@@ -93,21 +96,29 @@ const ModernizeWorkflowOperation = () => {
           />
         </div>
 
-        <div className="max-w-326 mx-auto h-full w-full flex flex-col items-center justify-start pt-12 relative z-10">
-          <motion.h2
-            className="text-3xl sm:text-5xl text-center mb-8"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: "easeOut" }}
-          >
-            Modernize Workflow <br /> Operations
-          </motion.h2>
-          <p className="text-white text-base font-light text-center mb-28">
-            Our structured workflow combines strategy, creativity, and
-            technology to streamline execution,<br className='md:block hidden' /> ensuring efficient delivery.
-          </p>
-          <div className="relative w-full h-screen mx-auto max-w-400 left-[16%] xl:scale-75 2xl:scale-100">
+        <div className="max-w-326 mx-auto h-full w-full  px-4 relative z-10">
+          
+          {/* ----- Header Section (Reduced Margins) ----- */}
+          <div className="flex flex-col items-center text-center shrink-0">
+            <motion.h2
+              className="text-2xl sm:text-5xl text-center mb-2 lg:mb-4 text-white"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              Modernize Workflow <br /> Operations
+            </motion.h2>
+            <p className="text-white text-xs sm:text-sm lg:text-base font-light text-center mb-4 lg:mb-8 max-w-xl">
+              Our structured workflow combines strategy, creativity, and
+              technology to 
+              <br className="md:block hidden" /> streamline execution, ensuring efficient delivery.
+            </p>
+          </div>
+
+          {/* ----- Diagram Canvas Container (Fixed Max Height + Dynamic Scale) ----- */}
+          <div className="relative flex flex-col items-center justify-between w-full max-w-5xl h-[400px] sm:h-[540px] lg:h-[620px] mx-auto scale-75 sm:scale-85 lg:scale-90 xl:scale-100 origin-top transition-transform">
+            
             {/* ----- render steps ----- */}
             {stepData.map((step, idx) => {
               const { label, posClass, icon } = step;
@@ -130,27 +141,16 @@ const ModernizeWorkflowOperation = () => {
                   onMouseLeave={() => setActiveIdx(null)}
                 >
                   {/* ----- isometric box container ----- */}
-                  <div className="relative h-32 w-32">
-                    <h4 className="text-lg font-medium text-center mb-4 p-2">
+                  <div className="relative h-28 w-28 sm:h-32 sm:w-32">
+                    <h4 className="text-xs sm:text-sm lg:text-base font-medium text-center mb-2 text-white leading-tight">
                       {label}
                     </h4>
                     <div className="relative">
                       <IsometricBoxSvg isActive={isActive} />
-                      <div className="top-[20%] left-[32%] z-30 absolute w-12 h-auto">
-                        {/* <img
-                        src={`./images/svg/${icon}.svg`}
-                        alt={label}
-                        className="w-12 h-12"
-                      /> */}
-                        {
-                          SpecificImageComponent ? (
-                            <SpecificImageComponent isActive={isActive} />
-                          ) : (
-                            ""
-                          )
-                          // <img src={`/images/${imageUrl}.svg`} alt="" />
-                        }
-                        {/* <SpecificImageComponent isActive={isActive} /> */}
+                      <div className="top-[20%] left-[32%] z-30 absolute w-10 sm:w-12 h-auto">
+                        {SpecificImageComponent ? (
+                          <SpecificImageComponent isActive={isActive} />
+                        ) : null}
                       </div>
                     </div>
                   </div>
@@ -180,12 +180,13 @@ const ModernizeWorkflowOperation = () => {
                   <img
                     src="./images/svg/arrow.svg"
                     alt="arrow"
-                    className="w-6 h-6"
+                    className="w-5 h-5 sm:w-6 sm:h-6"
                   />
                 </motion.div>
               );
             })}
           </div>
+
         </div>
       </div>
     </section>
