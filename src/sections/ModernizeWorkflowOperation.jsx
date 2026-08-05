@@ -81,9 +81,9 @@ const ModernizeWorkflowOperation = () => {
       className="h-[400vh] relative w-full mb-12 py-12"
       ref={containerRef}
     >
-      <div className="sticky top-0 xl:h-[124vh] 2xl:h-screen w-full flex flex-col items-center justify-between py-6 lg:py-10 overflow-hidden">
+      <div className="sticky top-0 xl:h-[134vh] 2xl:h-screen w-full flex flex-col items-center justify-between py-6 lg:py-10 overflow-hidden">
         {/* Background Images */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+        <div className="absolute inset-0 w-full xl:h-[134vh] 2xl:h-full pointer-events-none -z-10 overflow-hidden">
           <img
             src="./images/modernize-bg.png"
             alt=""
