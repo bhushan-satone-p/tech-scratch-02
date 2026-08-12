@@ -28,7 +28,7 @@ const DynamicInteractiveIconNew = ({ isActivated, isLast, pin }) => {
       >
         {/* Floating badge */}
         <motion.div
-          className="relative z-40 group pointer-events-auto"
+          className="relative z-50 group pointer-events-auto"
           initial={{ y: -6, scale: 0.6 }}
           animate={
             isActivated
@@ -50,7 +50,7 @@ const DynamicInteractiveIconNew = ({ isActivated, isLast, pin }) => {
           <img
             src={`./images/${pin?.original}.png`}
             alt={pin?.name || "node"}
-            className="w-18 h-18 absolute top-0 left-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100"
+            className="w-18 h-18 absolute top-0 left-0 transition-all bg-black duration-300 opacity-0 group-hover:opacity-100"
           />
         </motion.div>
 
